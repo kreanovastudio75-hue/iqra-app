@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{--bg:#FAF7F0;--surface:#FFFFFF;--surface2:#F2EDE1;--ink:#14231F;--ink2:#5A6964;--line:#E8E1D2;--em:#035247;--em-soft:rgba(3,82,71,.10);--gold:#FCC35C;--gold-ink:#875A0C;--hero:#03453C;--paper:#FFFDF8;--bad:#A9472F;--bad-soft:rgba(169,71,47,.10);--ok-soft:rgba(3,82,71,.12);--ar:1}
+[data-theme="dark"]{--bg:#03211D;--surface:#06312A;--surface2:#0A3C34;--ink:#F4F1E8;--ink2:#A6BCB5;--line:#124A40;--em:#2FA38C;--em-soft:rgba(47,163,140,.16);--gold:#FCC35C;--gold-ink:#FCC35C;--hero:#035247;--paper:#04271F;--bad:#E3896C;--bad-soft:rgba(227,137,108,.14);--ok-soft:rgba(47,163,140,.16)}
+[data-size="s"]{--ar:.85}[data-size="m"]{--ar:1}[data-size="l"]{--ar:1.2}[data-size="xl"]{--ar:1.4}
+html,body{margin:0;padding:0;background:#FAF7F0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+a{color:#035247}a:hover{color:#03453C}
+</style>
+</helmet>
+<div data-theme="{{ theme }}" data-size="{{ arSize }}" style="min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+<div style="max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:104px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="padding:20px 20px 0;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:10px">
+    <img src="assets/iqra-icon.png" alt="Iqra" style="width:40px;height:40px;border-radius:10px;display:block">
+    <div style="display:flex;flex-direction:column;line-height:1.2"><span style="font-weight:700;font-size:17px;letter-spacing:-0.01em">Iqra</span><span style="font-size:12px;color:var(--ink2)">Chaque lettre éclaire ton chemin</span></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:24px;font-weight:700;letter-spacing:-0.02em">{{ greetFr }}</div>
+      <div style="font-size:14px;color:var(--ink2);text-transform:capitalize">{{ dateFr }}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:15px;color:var(--gold-ink);flex:none">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+      <span>{{ streak }}</span>
+    </div>
+  </div>
+
+  <div style="background:var(--hero);color:#FAF7F0;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden">
+    <div dir="rtl" lang="ar" style="position:absolute;left:-6px;top:-18px;font-family:'Noto Naskh Arabic',serif;font-size:130px;line-height:1;color:rgba(252,195,92,.14);pointer-events:none">{{ heroGlyph }}</div>
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FCC35C">Leçon du jour · Niveau {{ today.levelN }}</div>
+    <div style="display:flex;flex-direction:column;gap:4px;position:relative">
+      <div style="font-size:22px;font-weight:700;letter-spacing:-0.01em">{{ today.title }}</div>
+      <div style="font-size:14px;color:rgba(250,247,240,.82)">{{ today.levelTitle }} · {{ today.sub }}</div>
+    </div>
+    <button onClick="{{ continueLesson }}" style="position:relative;min-height:52px;border:none;border-radius:14px;background:#FCC35C;color:#03453C;font-weight:700;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px" style-active="transform:scale(.98)">Continuer mon apprentissage
+      <svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:13px;color:var(--ink2);font-weight:500">Progression globale</div>
+      <div style="font-size:28px;font-weight:700;letter-spacing:-0.02em">{{ globalPct }}%</div>
+      <div style="height:6px;border-radius:6px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ globalW }};background:var(--em);border-radius:6px;transition:width .5s"></div></div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="font-size:13px;color:var(--ink2);font-weight:500">Niveau actuel</div>
+      <div style="font-size:28px;font-weight:700;letter-spacing:-0.02em">{{ curLevel.n }}<span style="font-size:15px;color:var(--ink2);font-weight:500"> / 12</span></div>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.3">{{ curLevel.t }}</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+    <button onClick="{{ goLetters }}" style="text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--ink)">
+      <div style="font-size:13px;color:var(--ink2);font-weight:500">Lettres maîtrisées</div>
+      <div style="font-size:24px;font-weight:700">{{ masteredCount }}<span style="font-size:14px;color:var(--ink2);font-weight:500"> / 28</span></div>
+    </button>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px">
+      <div style="font-size:13px;color:var(--ink2);font-weight:500">Jours consécutifs</div>
+      <div style="font-size:24px;font-weight:700">{{ streak }}<span style="font-size:14px;color:var(--ink2);font-weight:500"> {{ streakUnit }}</span></div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:13px;color:var(--ink2);font-weight:500">Aujourd'hui</div>
+      <div style="font-size:24px;font-weight:700">{{ todayMin }}<span style="font-size:14px;color:var(--ink2);font-weight:500"> / {{ goalMin }} min</span></div>
+      <div style="height:6px;border-radius:6px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ todayW }};background:var(--gold);border-radius:6px"></div></div>
+    </div>
+    <button onClick="{{ goReview }}" style="text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;color:var(--ink)">
+      <div style="font-size:13px;color:var(--ink2);font-weight:500">Erreurs à réviser</div>
+      <div style="font-size:24px;font-weight:700;color:var(--bad)">{{ errorsCount }}</div>
+      <div style="font-size:12px;color:var(--em);font-weight:600">Réviser →</div>
+    </button>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div style="font-weight:700;font-size:16px">Objectifs de la semaine</div>
+      <div style="font-size:13px;color:var(--ink2)">{{ xp }} XP au total</div>
+    </div>
+    <sc-for list="{{ weekly }}" as="g" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;font-size:14px"><span>{{ g.t }}</span><span style="color:var(--ink2);font-variant-numeric:tabular-nums">{{ g.v }} / {{ g.max }}</span></div>
+        <div style="height:6px;border-radius:6px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ g.w }};background:var(--em);border-radius:6px"></div></div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLearn }}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px 20px 0;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:6px">
+    <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">Apprendre</div>
+    <div style="font-size:14px;color:var(--ink2)">12 niveaux progressifs · 15 à 20 minutes par jour</div>
+  </div>
+  <sc-for list="{{ levels }}" as="lv" hint-placeholder-count="6">
+    <button onClick="{{ lv.open }}" style="text-align:left;width:100%;background:var(--surface);border:1px solid {{ lv.bd }};border-radius:20px;padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;cursor:pointer;color:var(--ink)">
+      <div style="width:44px;height:44px;border-radius:14px;background:{{ lv.badgeBg }};color:{{ lv.badgeCol }};display:grid;place-items:center;font-weight:700;font-size:16px">{{ lv.n }}</div>
+      <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+        <div style="font-weight:600;font-size:16px">{{ lv.t }}</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.35">{{ lv.d }}</div>
+        <div style="height:5px;border-radius:5px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ lv.w }};background:var(--em)"></div></div>
+      </div>
+      <div dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(20px * var(--ar));color:var(--gold-ink)">{{ lv.ar }}</div>
+    </button>
+  </sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLevel }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 20px 0;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button onClick="{{ goLearn }}" aria-label="Retour" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="m15 18-6-6 6-6"></path></svg></button>
+    <div style="font-size:14px;color:var(--ink2);font-weight:500">Niveau {{ lvl.n }} / 12</div>
+  </div>
+  <div style="background:var(--hero);color:#FAF7F0;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:6px">
+    <div dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(30px * var(--ar));color:#FCC35C;line-height:1.5">{{ lvl.ar }}</div>
+    <div style="font-size:24px;font-weight:700">{{ lvl.t }}</div>
+    <div style="font-size:14px;color:rgba(250,247,240,.82);line-height:1.45">{{ lvl.d }}</div>
+  </div>
+  <sc-if value="{{ lvl.letters }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ goLetters }}" style="min-height:56px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 18px">
+      <span>Fiches pédagogiques des 28 lettres</span>
+      <span dir="rtl" lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:22px;color:var(--em)">ا ب ت</span>
+    </button>
+  </sc-if>
+  <sc-for list="{{ lvlLessons }}" as="ls" hint-placeholder-count="4">
+    <button onClick="{{ ls.open }}" style="text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr) 20px;gap:14px;align-items:center;cursor:pointer;color:var(--ink)">
+      <div style="width:40px;height:40px;border-radius:50%;background:{{ ls.dotBg }};color:{{ ls.dotCol }};display:grid;place-items:center;font-weight:700;font-size:14px">{{ ls.mark }}</div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <div style="font-weight:600;font-size:15px">{{ ls.t }}</div>
+        <div style="font-size:13px;color:var(--ink2)">{{ ls.s }}</div>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+  </sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLetters }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 20px 0;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button onClick="{{ backFromLetters }}" aria-label="Retour" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="m15 18-6-6 6-6"></path></svg></button>
+    <div style="display:flex;flex-direction:column">
+      <div style="font-size:20px;font-weight:700">L'alphabet arabe</div>
+      <div style="font-size:13px;color:var(--ink2)">{{ masteredCount }} / 28 lettres maîtrisées · lecture de droite à gauche</div>
+    </div>
+  </div>
+  <div dir="rtl" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+    <sc-for list="{{ letterGrid }}" as="lt" hint-placeholder-count="28">
+      <button onClick="{{ lt.open }}" style="aspect-ratio:1/1.1;border-radius:18px;border:{{ lt.bd }};background:{{ lt.bg }};color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px">
+        <span lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(34px * var(--ar));line-height:1.3">{{ lt.c }}</span>
+        <span dir="ltr" style="font-size:11px;color:var(--ink2);font-weight:500">{{ lt.n }}</span>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLetter }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 20px 0;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <button onClick="{{ goLetters }}" aria-label="Retour" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="m15 18-6-6 6-6"></path></svg></button>
+    <div style="font-size:14px;color:var(--ink2);font-weight:500">Lettre {{ L.num }} / 28</div>
+    <div style="display:flex;gap:8px">
+      <button onClick="{{ nextLetter }}" aria-label="Lettre suivante" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <button onClick="{{ prevLetter }}" aria-label="Lettre précédente" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="m9 18 6-6-6-6"></path></svg></button>
+    </div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+    <div lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(150px * var(--ar));line-height:1.25;color:var(--ink)">{{ L.c }}</div>
+    <div lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(26px * var(--ar));color:var(--em)">{{ L.ar }}</div>
+    <div style="font-size:22px;font-weight:700">{{ L.n }}</div>
+    <div style="font-size:14px;color:var(--ink2)">Son : {{ L.t }} · {{ L.d }}</div>
+    <button onClick="{{ playLetter }}" style="margin-top:10px;min-height:48px;padding:0 22px;border-radius:999px;border:none;background:var(--em);color:#fff;font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg>
+      Écouter / réécouter
+    </button>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px">
+    <div style="font-weight:700;font-size:15px">Prononciation</div>
+    <div style="font-size:15px;line-height:1.55;color:var(--ink);text-wrap:pretty">{{ L.art }}</div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-weight:700;font-size:15px">Les quatre formes</div>
+    <div dir="rtl" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+      <sc-for list="{{ L.forms }}" as="f" hint-placeholder-count="4">
+        <div style="background:var(--surface2);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px">
+          <span lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(38px * var(--ar));line-height:1.5">{{ f.g }}</span>
+          <span dir="ltr" style="font-size:12px;color:var(--ink2);font-weight:500">{{ f.l }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ L.nc }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:13px;color:var(--gold-ink);line-height:1.45">Cette lettre ne s'attache jamais à la lettre qui la suit : ses formes initiale et isolée sont identiques.</div>
+    </sc-if>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-weight:700;font-size:15px">Exemple</div>
+      <sc-if value="{{ showPh }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:var(--ink2);font-style:italic">{{ L.wt }}</div></sc-if>
+      <sc-if value="{{ showTr }}" hint-placeholder-val="{{ true }}"><div style="font-size:15px">{{ L.wf }}</div></sc-if>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(36px * var(--ar))">{{ L.w }}</span>
+      <button onClick="{{ playWord }}" aria-label="Écouter le mot" style="width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--em);display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path></svg></button>
+    </div>
+  </div>
+
+  <sc-if value="{{ L.hasSim }}" hint-placeholder-val="{{ false }}">
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-weight:700;font-size:15px">Ne pas confondre</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ L.sim }}" as="s" hint-placeholder-count="2">
+          <button onClick="{{ s.open }}" style="display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer">
+            <span lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(30px * var(--ar));line-height:1.3">{{ s.c }}</span>
+            <span style="display:flex;flex-direction:column;text-align:left"><span style="font-weight:600;font-size:14px">{{ s.n }}</span><span style="font-size:12px;color:var(--ink2)">{{ s.d }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+    <button onClick="{{ writeLetter }}" style="min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer">Tracer la lettre</button>
+    <button onClick="{{ practiceLetter }}" style="min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer">Mémoriser (quiz)</button>
+  </div>
+  <button onClick="{{ toggleMastered }}" style="min-height:54px;border-radius:16px;border:2px solid var(--em);background:{{ L.mBg }};color:{{ L.mCol }};font-weight:700;font-size:16px;cursor:pointer">{{ L.mLabel }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 20px 24px;display:flex;flex-direction:column;gap:18px;min-height:100vh">
+  <div style="display:flex;align-items:center;gap:14px">
+    <button onClick="{{ quitQuiz }}" aria-label="Quitter" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    <div style="flex:1;height:10px;border-radius:10px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ qz.progW }};background:var(--em);border-radius:10px;transition:width .35s"></div></div>
+    <div style="font-size:14px;color:var(--ink2);font-weight:600;font-variant-numeric:tabular-nums">{{ qz.count }}</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);font-weight:600">{{ qz.title }}</div>
+    <div style="font-size:20px;font-weight:700;line-height:1.3;text-wrap:pretty">{{ qz.instr }}</div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:150px;justify-content:center">
+    <sc-if value="{{ qz.hasAr }}" hint-placeholder-val="{{ true }}">
+      <div lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:{{ qz.arFs }};line-height:1.6">{{ qz.ar }}</div>
+    </sc-if>
+    <sc-if value="{{ qz.hasSub }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:15px;color:var(--ink2);line-height:1.4">{{ qz.sub }}</div>
+    </sc-if>
+    <sc-if value="{{ qz.hasAudio }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ qz.play }}" style="min-height:48px;padding:0 20px;border-radius:999px;border:none;background:var(--em-soft);color:var(--em);font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path><path d="M16 9a5 5 0 0 1 0 6"></path><path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path></svg>
+        Écouter
+      </button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ qz.isMcq }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:{{ qz.cols }};gap:10px">
+      <sc-for list="{{ qz.choices }}" as="ch" hint-placeholder-count="4">
+        <button onClick="{{ ch.pick }}" style="min-height:60px;padding:10px 14px;border-radius:16px;border:2px solid {{ ch.bd }};background:{{ ch.bg }};color:var(--ink);opacity:{{ ch.op }};cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;transition:all .15s">
+          <sc-if value="{{ ch.hasAr }}" hint-placeholder-val="{{ false }}"><span lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:{{ ch.fs }};font-weight:500;line-height:1.5">{{ ch.ar }}</span></sc-if>
+          <sc-if value="{{ ch.hasFr }}" hint-placeholder-val="{{ true }}"><span>{{ ch.fr }}</span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ qz.isOrder }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="min-height:84px;border-radius:18px;border:2px dashed var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;padding:10px">
+        <span lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(44px * var(--ar));line-height:1.5">{{ qz.built }}</span>
+      </div>
+      <div dir="rtl" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+        <sc-for list="{{ qz.tiles }}" as="tl" hint-placeholder-count="4">
+          <button onClick="{{ tl.pick }}" style="width:60px;height:64px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);opacity:{{ tl.op }};cursor:pointer;font-family:'Noto Naskh Arabic',serif;font-size:calc(30px * var(--ar))">{{ tl.ch }}</button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px">
+        <button onClick="{{ qz.undo }}" style="min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer">Effacer</button>
+        <button onClick="{{ qz.check }}" style="min-height:52px;border-radius:14px;border:none;background:var(--em);color:#fff;font-weight:700;font-size:16px;cursor:pointer;opacity:{{ qz.checkOp }}">Vérifier</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ qz.answered }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:auto;border-radius:20px;padding:18px;background:{{ qz.fbBg }};border:1px solid {{ qz.fbBd }};display:flex;flex-direction:column;gap:10px">
+      <div style="font-weight:700;font-size:17px;color:{{ qz.fbCol }}">{{ qz.fbTitle }}</div>
+      <div style="font-size:15px;line-height:1.5;color:var(--ink);text-wrap:pretty">{{ qz.explain }}</div>
+      <button onClick="{{ qz.next }}" style="min-height:52px;border-radius:14px;border:none;background:var(--em);color:#fff;font-weight:700;font-size:16px;cursor:pointer">Continuer</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+<div style="padding:40px 20px;display:flex;flex-direction:column;gap:16px;align-items:stretch;min-height:100vh;justify-content:center">
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+    <div lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(34px * var(--ar));color:var(--em)">{{ res.ar }}</div>
+    <div style="font-size:15px;color:var(--ink2)">{{ res.title }}</div>
+    <div style="font-size:64px;font-weight:700;letter-spacing:-0.03em;line-height:1">{{ res.pct }}%</div>
+    <div style="font-size:15px;color:var(--ink2)">{{ res.correct }} bonnes réponses sur {{ res.total }}</div>
+    <div style="margin-top:6px;padding:8px 16px;border-radius:999px;background:rgba(252,195,92,.18);color:var(--gold-ink);font-weight:700">+{{ res.xp }} XP</div>
+    <div style="font-size:15px;line-height:1.5;max-width:320px;text-wrap:pretty">{{ res.msg }}</div>
+  </div>
+  <sc-if value="{{ res.hasCert }}" hint-placeholder-val="{{ false }}">
+    <div style="border-radius:20px;padding:18px;border:2px solid var(--gold);background:var(--surface);display:flex;flex-direction:column;gap:4px;text-align:center">
+      <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);font-weight:700">Certificat obtenu</div>
+      <div style="font-weight:700;font-size:16px">{{ res.cert }}</div>
+    </div>
+  </sc-if>
+  <sc-for list="{{ res.badges }}" as="b" hint-placeholder-count="0">
+    <div style="border-radius:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;gap:12px">
+      <div style="width:40px;height:40px;border-radius:50%;background:rgba(252,195,92,.22);color:var(--gold-ink);display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg></div>
+      <div style="display:flex;flex-direction:column"><span style="font-weight:700">Nouveau badge : {{ b.t }}</span><span style="font-size:13px;color:var(--ink2)">{{ b.d }}</span></div>
+    </div>
+  </sc-for>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+    <button onClick="{{ res.retry }}" style="min-height:54px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;cursor:pointer">Recommencer</button>
+    <button onClick="{{ res.done }}" style="min-height:54px;border-radius:16px;border:none;background:var(--em);color:#fff;font-weight:700;font-size:15px;cursor:pointer">Terminer</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isWrite }}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px 20px 0;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:4px">
+    <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">Atelier d'écriture</div>
+    <div style="font-size:14px;color:var(--ink2)">Écris avec le doigt ou la souris, de droite à gauche.</div>
+  </div>
+  <div style="display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:14px">
+    <sc-for list="{{ wr.kindSeg }}" as="o" hint-placeholder-count="3">
+      <button onClick="{{ o.pick }}" style="flex:1;min-height:40px;border:none;border-radius:10px;background:{{ o.bg }};color:{{ o.col }};font-weight:600;font-size:14px;cursor:pointer">{{ o.label }}</button>
+    </sc-for>
+  </div>
+  <sc-if value="{{ wr.isForm }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:14px">
+      <sc-for list="{{ wr.formSeg }}" as="o" hint-placeholder-count="3">
+        <button onClick="{{ o.pick }}" style="flex:1;min-height:40px;border:none;border-radius:10px;background:{{ o.bg }};color:{{ o.col }};font-weight:600;font-size:14px;cursor:pointer">{{ o.label }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+  <div dir="rtl" style="display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none">
+    <sc-for list="{{ wr.strip }}" as="it" hint-placeholder-count="10">
+      <button onClick="{{ it.pick }}" style="flex:none;min-width:48px;height:52px;padding:0 10px;border-radius:14px;border:2px solid {{ it.bd }};background:{{ it.bg }};color:var(--ink);cursor:pointer;font-family:'Noto Naskh Arabic',serif;font-size:calc(24px * var(--ar))">{{ it.g }}</button>
+    </sc-for>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div style="display:flex;flex-direction:column">
+      <div style="font-weight:700;font-size:16px">{{ wr.name }}</div>
+      <div style="font-size:13px;color:var(--ink2)">{{ wr.desc }}</div>
+    </div>
+    <div style="display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:12px">
+      <sc-for list="{{ wr.modeSeg }}" as="o" hint-placeholder-count="2">
+        <button onClick="{{ o.pick }}" style="min-height:36px;padding:0 10px;border:none;border-radius:9px;background:{{ o.bg }};color:{{ o.col }};font-weight:600;font-size:13px;cursor:pointer">{{ o.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="position:relative;width:100%;height:300px;border-radius:22px;overflow:hidden;background:var(--paper);border:1px solid var(--line);touch-action:none">
+    <canvas ref="{{ bgRef }}" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+    <canvas ref="{{ drawRef }}" aria-label="Zone d'écriture" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair"></canvas>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+    <button onClick="{{ wr.pen }}" style="min-height:56px;border-radius:14px;border:1px solid var(--line);background:{{ wr.penBg }};color:{{ wr.penCol }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></svg>Stylo</button>
+    <button onClick="{{ wr.eraser }}" style="min-height:56px;border-radius:14px;border:1px solid var(--line);background:{{ wr.erBg }};color:{{ wr.erCol }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path><path d="m5 11 9 9"></path></svg>Gomme</button>
+    <button onClick="{{ wr.undo }}" style="min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></svg>Annuler</button>
+    <button onClick="{{ wr.clear }}" style="min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Effacer</button>
+    <button onClick="{{ wr.animate }}" style="min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>Sens</button>
+  </div>
+  <button onClick="{{ wr.check }}" style="min-height:54px;border-radius:16px;border:none;background:var(--em);color:#fff;font-weight:700;font-size:16px;cursor:pointer">Vérifier mon tracé</button>
+  <sc-if value="{{ wr.hasRes }}" hint-placeholder-val="{{ false }}">
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div style="font-weight:700;font-size:17px;color:{{ wr.res.col }}">{{ wr.res.msg }}</div>
+        <div style="font-size:28px;font-weight:700">{{ wr.res.score }}%</div>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+        <div style="background:var(--surface2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--ink2)">Forme couverte</span><span style="font-weight:700;font-size:18px">{{ wr.res.recall }}%</span></div>
+        <div style="background:var(--surface2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--ink2)">Tracé dans la forme</span><span style="font-weight:700;font-size:18px">{{ wr.res.precision }}%</span></div>
+      </div>
+      <div style="font-size:14px;line-height:1.5">{{ wr.res.tip }}</div>
+      <div style="font-size:12px;color:var(--ink2);line-height:1.45">Correction par superposition avec le modèle : elle mesure la forme, la position et la présence des points, pas l'ordre des traits.</div>
+    </div>
+  </sc-if>
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+    <div style="font-weight:700;font-size:14px">Règles de tracé</div>
+    <div style="font-size:14px;line-height:1.55;color:var(--ink2)">On écrit de droite à gauche, sur la ligne de base (pointillés). On trace d'abord le corps de la lettre ou du mot, puis on ajoute les points et les voyelles. Le bouton « Sens » montre le sens de lecture du modèle.</div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px 20px 0;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">Réviser</div>
+    <div style="font-size:14px;color:var(--ink2);line-height:1.45">Répétition espacée : chaque élément revient au bon moment, plus souvent s'il est difficile.</div>
+  </div>
+  <div style="background:var(--hero);color:#FAF7F0;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FCC35C">Session du jour</div>
+    <div style="font-size:22px;font-weight:700">{{ rv.headline }}</div>
+    <div style="font-size:14px;color:rgba(250,247,240,.82)">{{ rv.sub }}</div>
+    <button onClick="{{ rv.start }}" style="min-height:52px;border:none;border-radius:14px;background:#FCC35C;color:#03453C;font-weight:700;font-size:16px;cursor:pointer">{{ rv.btn }}</button>
+  </div>
+  <sc-if value="{{ rv.hasHard }}" hint-placeholder-val="{{ false }}">
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-weight:700;font-size:15px">Lettres difficiles</div>
+      <div dir="rtl" style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ rv.hard }}" as="h" hint-placeholder-count="3">
+          <button onClick="{{ h.open }}" style="display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bad-soft);color:var(--ink);cursor:pointer">
+            <span lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(26px * var(--ar))">{{ h.c }}</span>
+            <span dir="ltr" style="font-size:12px;color:var(--bad);font-weight:700">{{ h.e }} err.</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:4px">
+    <div style="font-weight:700;font-size:15px;margin-bottom:6px">À retravailler</div>
+    <sc-for list="{{ rv.items }}" as="r" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:14px">{{ r.label }}</span><span style="font-size:12px;color:var(--ink2)">{{ r.sub }}</span></div>
+        <span lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(24px * var(--ar))">{{ r.ar }}</span>
+      </div>
+    </sc-for>
+    <sc-if value="{{ rv.empty }}" hint-placeholder-val="{{ false }}">
+      <div style="font-size:14px;color:var(--ink2);line-height:1.5">Rien à retravailler pour l'instant. Les erreurs faites dans les leçons apparaîtront ici.</div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px 20px 0;display:flex;flex-direction:column;gap:14px">
+  <div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">Profil</div>
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:13px;color:var(--ink2)">Rang</div>
+        <div style="font-size:20px;font-weight:700">{{ rank.name }}</div>
+      </div>
+      <div lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(26px * var(--ar));color:var(--gold-ink)">{{ rank.ar }}</div>
+    </div>
+    <div style="height:8px;border-radius:8px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ rank.w }};background:var(--gold)"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)"><span>{{ xp }} XP</span><span>{{ rank.next }}</span></div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-weight:700;font-size:15px">Badges</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      <sc-for list="{{ badges }}" as="b" hint-placeholder-count="9">
+        <div style="border-radius:16px;padding:12px 6px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;opacity:{{ b.op }}">
+          <div style="width:40px;height:40px;border-radius:50%;background:{{ b.bg }};color:{{ b.col }};display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg></div>
+          <div style="font-size:12px;font-weight:700;line-height:1.2">{{ b.t }}</div>
+          <div style="font-size:11px;color:var(--ink2);line-height:1.3">{{ b.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-weight:700;font-size:15px">Certificats</div>
+    <sc-for list="{{ certs }}" as="c" hint-placeholder-count="0">
+      <button onClick="{{ c.open }}" style="text-align:left;border-radius:14px;padding:12px 14px;border:1.5px solid var(--gold);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px"><span style="font-weight:600;font-size:14px">Niveau {{ c.n }} · {{ c.t }}</span><span style="font-size:12px;color:var(--ink2)">{{ c.date }}</span></button>
+    </sc-for>
+    <sc-if value="{{ noCerts }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:var(--ink2);line-height:1.5">Réussis un test de fin de niveau avec 80 % ou plus pour obtenir un certificat.</div></sc-if>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:6px 18px;display:flex;flex-direction:column">
+    <div style="padding:14px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)">
+      <div style="font-weight:600;font-size:15px">Objectif quotidien</div>
+      <div style="display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:12px">
+        <sc-for list="{{ st.goal }}" as="o" hint-placeholder-count="5"><button onClick="{{ o.pick }}" style="flex:1;min-height:38px;border:none;border-radius:9px;background:{{ o.bg }};color:{{ o.col }};font-weight:600;font-size:13px;cursor:pointer">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+    <div style="padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)">
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:15px">Heure du rappel</span><span style="font-size:12px;color:var(--ink2)">Notifications actives une fois l'app installée (PWA)</span></div>
+      <input type="time" value="{{ st.reminder }}" onChange="{{ st.setReminder }}" style="min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-family:inherit;font-size:15px">
+    </div>
+    <div style="padding:14px 0;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:15px">Taille des caractères arabes</span><span lang="ar" style="font-family:'Noto Naskh Arabic',serif;font-size:calc(24px * var(--ar));color:var(--em)">بِسْمِ</span></div>
+      <div style="display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:12px">
+        <sc-for list="{{ st.size }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.pick }}" style="flex:1;min-height:38px;border:none;border-radius:9px;background:{{ o.bg }};color:{{ o.col }};font-weight:600;font-size:13px;cursor:pointer">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+    <button onClick="{{ st.togglePh }}" style="padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left">
+      <span style="font-weight:600;font-size:15px">Afficher la phonétique</span>
+      <span style="width:50px;height:30px;border-radius:999px;background:{{ st.phBg }};display:flex;align-items:center;padding:3px;justify-content:{{ st.phJ }};transition:all .2s"><span style="width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></span></span>
+    </button>
+    <button onClick="{{ st.toggleTr }}" style="padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-align:left">
+      <span style="font-weight:600;font-size:15px">Afficher les traductions</span>
+      <span style="width:50px;height:30px;border-radius:999px;background:{{ st.trBg }};display:flex;align-items:center;padding:3px;justify-content:{{ st.trJ }};transition:all .2s"><span style="width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></span></span>
+    </button>
+    <div style="padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)">
+      <span style="font-weight:600;font-size:15px">Vitesse audio</span>
+      <div style="display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:12px">
+        <sc-for list="{{ st.speed }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="min-height:36px;padding:0 12px;border:none;border-radius:9px;background:{{ o.bg }};color:{{ o.col }};font-weight:600;font-size:13px;cursor:pointer">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+    <div style="padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)">
+      <span style="font-weight:600;font-size:15px">Thème</span>
+      <div style="display:flex;gap:4px;padding:4px;background:var(--surface2);border-radius:12px">
+        <sc-for list="{{ st.theme }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" style="min-height:36px;padding:0 14px;border:none;border-radius:9px;background:{{ o.bg }};color:{{ o.col }};font-weight:600;font-size:13px;cursor:pointer">{{ o.label }}</button></sc-for>
+      </div>
+    </div>
+    <button onClick="{{ askReset }}" style="padding:16px 0;border:none;background:transparent;color:var(--bad);font-weight:600;font-size:15px;cursor:pointer;text-align:left">Réinitialiser ma progression</button>
+  </div>
+
+  <div style="background:var(--hero);border-radius:22px;padding:20px;display:flex;align-items:center;gap:16px;color:#FAF7F0">
+    <img src="assets/iqra-icon.png" alt="Iqra" style="width:64px;height:64px;border-radius:16px;display:block;flex:none">
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:700;font-size:18px">Iqra</span><span style="font-size:14px">Chaque lettre éclaire ton chemin</span><span style="font-size:12px;color:#FCC35C;font-weight:600;letter-spacing:.02em">Apprendre · Lire · Écrire · Comprendre</span></div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px">
+    <div style="font-weight:700;font-size:15px">Sources et audio</div>
+    <div style="font-size:13px;line-height:1.55;color:var(--ink2)">Lettres, mots et phrases : voix arabe de synthèse de votre appareil (une voix native enregistrée nécessite des fichiers audio à ajouter). Coran : récitation de Mishary Rashid Alafasy (EveryAyah.com), texte selon la lecture Hafs, traduction de Muhammad Hamidullah. Les règles de Tajwid présentées sont une initiation : la récitation s'apprend auprès d'un enseignant qualifié.</div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isReader }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 20px 0;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button onClick="{{ rd.back }}" aria-label="Retour" style="width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="m15 18-6-6 6-6"></path></svg></button>
+    <div style="font-size:14px;color:var(--ink2);font-weight:500">{{ rd.kicker }}</div>
+  </div>
+  <div style="background:var(--hero);color:#FAF7F0;border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center">
+    <div lang="ar" dir="rtl" style="font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:calc(34px * var(--ar));color:#FCC35C;line-height:1.8">{{ rd.ar }}</div>
+    <div style="font-size:22px;font-weight:700">{{ rd.title }}</div>
+    <div style="font-size:14px;color:rgba(250,247,240,.82)">{{ rd.sub }}</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button onClick="{{ st.togglePh }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:{{ rd.phBg }};color:{{ rd.phCol }};font-weight:600;font-size:13px;cursor:pointer">Phonétique</button>
+    <button onClick="{{ st.toggleTr }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:{{ rd.trBg }};color:{{ rd.trCol }};font-weight:600;font-size:13px;cursor:pointer">Traduction</button>
+    <button onClick="{{ rd.toggleRepeat }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:{{ rd.rpBg }};color:{{ rd.rpCol }};font-weight:600;font-size:13px;cursor:pointer">Répéter le verset</button>
+    <button onClick="{{ rd.playAll }}" style="min-height:40px;padding:0 16px;border-radius:999px;border:none;background:var(--em);color:#fff;font-weight:700;font-size:13px;cursor:pointer;margin-left:auto">{{ rd.allLabel }}</button>
+  </div>
+  <sc-if value="{{ rd.hasBasmala }}" hint-placeholder-val="{{ false }}">
+    <div lang="ar" dir="rtl" style="text-align:center;font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:calc(26px * var(--ar));line-height:2;color:var(--em)">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  </sc-if>
+  <sc-for list="{{ rd.verses }}" as="v" hint-placeholder-count="4">
+    <div style="background:var(--surface);border:2px solid {{ v.bd }};border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div style="min-width:32px;height:32px;padding:0 8px;border-radius:999px;background:var(--em-soft);color:var(--em);display:grid;place-items:center;font-weight:700;font-size:13px">{{ v.n }}</div>
+        <button onClick="{{ v.play }}" style="min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--em);font-weight:600;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>{{ v.playLabel }}</button>
+      </div>
+      <div lang="ar" dir="rtl" style="font-family:{{ rd.font }};font-size:calc(30px * var(--ar));line-height:2.1;text-align:right">{{ v.ar }}</div>
+      <sc-if value="{{ showPh }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:var(--ink2);font-style:italic;line-height:1.5">{{ v.ph }}</div></sc-if>
+      <sc-if value="{{ showTr }}" hint-placeholder-val="{{ true }}"><div style="font-size:15px;line-height:1.55;text-wrap:pretty">{{ v.fr }}</div></sc-if>
+    </div>
+  </sc-for>
+  <sc-if value="{{ rd.isSurah }}" hint-placeholder-val="{{ false }}">
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-weight:700;font-size:15px">Initiation au Tajwid</div>
+      <sc-for list="{{ tajwid }}" as="tj" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid var(--line)">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-weight:600;font-size:14px">{{ tj.t }}</span><span lang="ar" dir="rtl" style="font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:calc(22px * var(--ar));color:var(--em)">{{ tj.ex }}</span></div>
+          <div style="font-size:13px;line-height:1.5;color:var(--ink2)">{{ tj.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <button onClick="{{ rd.mark }}" style="min-height:54px;border-radius:16px;border:2px solid var(--em);background:{{ rd.mBg }};color:{{ rd.mCol }};font-weight:700;font-size:15px;cursor:pointer">{{ rd.mLabel }}</button>
+  <div style="font-size:12px;color:var(--ink2);line-height:1.5">{{ rd.source }}</div>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav style="position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)">
+  <div style="max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+    <button onClick="{{ goHome }}" style="min-height:64px;border:none;background:transparent;color:{{ nav.home }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>Accueil</button>
+    <button onClick="{{ goLearn }}" style="min-height:64px;border:none;background:transparent;color:{{ nav.learn }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>Apprendre</button>
+    <button onClick="{{ goWrite }}" style="min-height:64px;border:none;background:transparent;color:{{ nav.write }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></svg>Écrire</button>
+    <button onClick="{{ goReview }}" style="min-height:64px;border:none;background:transparent;color:{{ nav.review }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;position:relative"><svg width="22" height="22" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>Réviser</button>
+    <button onClick="{{ goProfile }}" style="min-height:64px;border:none;background:transparent;color:{{ nav.profile }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Profil</button>
+  </div>
+</nav>
+</sc-if>
+
+<sc-if value="{{ splash }}" hint-placeholder-val="{{ true }}">
+  <div onClick="{{ hideSplash }}" style="position:fixed;inset:0;z-index:60;background:#03453C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center;color:#FAF7F0">
+    <img src="assets/iqra-icon.png" alt="Iqra" style="width:132px;height:132px;border-radius:32px;box-shadow:0 18px 48px rgba(0,0,0,.25)">
+    <div style="font-size:20px;font-weight:600;line-height:1.35">Chaque lettre éclaire ton chemin</div>
+    <div style="font-size:13px;font-weight:600;color:#FCC35C;letter-spacing:.04em">Apprendre · Lire · Écrire · Comprendre</div>
+  </div>
+</sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:40;max-width:min(420px,calc(100% - 32px));padding:12px 16px;border-radius:14px;background:#03453C;color:#FAF7F0;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.18)">{{ toast }}</div>
+</sc-if>
+
+<sc-if value="{{ confirmReset }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:50;background:rgba(10,25,21,.5);display:flex;align-items:center;justify-content:center;padding:24px">
+    <div style="background:var(--surface);color:var(--ink);border-radius:24px;padding:22px;max-width:360px;width:100%;display:flex;flex-direction:column;gap:12px">
+      <div style="font-weight:700;font-size:18px">Réinitialiser la progression ?</div>
+      <div style="font-size:14px;color:var(--ink2);line-height:1.5">XP, badges, leçons, révisions et lettres maîtrisées seront effacés. Les réglages sont conservés.</div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+        <button onClick="{{ cancelReset }}" style="min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer">Annuler</button>
+        <button onClick="{{ doReset }}" style="min-height:48px;border-radius:14px;border:none;background:var(--bad);color:#fff;font-weight:700;cursor:pointer">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasCertView }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeCert }}" style="position:fixed;inset:0;z-index:50;background:rgba(10,25,21,.55);display:flex;align-items:center;justify-content:center;padding:24px">
+    <div style="background:#FAF7F0;color:#03453C;border-radius:20px;padding:10px;max-width:380px;width:100%">
+      <div style="border:2px solid #FCC35C;border-radius:14px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+        <div lang="ar" dir="rtl" style="font-family:'Noto Naskh Arabic',serif;font-size:30px;color:#035247">شَهَادَة</div>
+        <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#875A0C">Certificat de progression</div>
+        <div style="font-size:14px;margin-top:10px">Iqra atteste la réussite du</div>
+        <div style="font-size:22px;font-weight:700">Niveau {{ certView.n }} · {{ certView.t }}</div>
+        <div style="font-size:14px;color:#5A6964">le {{ certView.date }}</div>
+        <img src="assets/iqra-icon.png" alt="Iqra" style="width:48px;height:48px;border-radius:12px;margin-top:10px"><div style="font-size:12px;color:#5A6964">Chaque lettre éclaire ton chemin</div>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TW='\u0640';
+const NC='ادذرزو';
+const RAW=[
+['ا','Alif','أَلِف','','ā (support)','aucun point',"Ne se prononce pas seule : elle sert de support à la hamza (أ) ou allonge la voyelle « a » en « ā ».",'أَسَد','asad','lion'],
+['ب',"Bā'",'بَاء','b','b','1 point dessous',"Les deux lèvres se ferment puis s'ouvrent, comme le « b » français.",'بَاب','bāb','porte'],
+['ت',"Tā'",'تَاء','t','t','2 points dessus',"La pointe de la langue touche l'arrière des dents du haut, comme le « t » français.",'تُفَّاح','tuffāḥ','pommes'],
+['ث',"Thā'",'ثَاء','th','th (anglais think)','3 points dessus',"La pointe de la langue sort légèrement entre les dents, sans voix : le « th » de l'anglais think.",'ثَعْلَب','thaʿlab','renard'],
+['ج','Jīm','جِيم','j','dj','1 point dedans',"Le milieu de la langue se colle au palais : proche du « dj » de djinn.",'جَمَل','jamal','chameau'],
+['ح',"Ḥā'",'حَاء','ḥ','ḥ (souffle de gorge)','aucun point',"Souffle sans voix sorti du milieu de la gorge, que l'on resserre. Ce son n'existe pas en français.",'حَلِيب','ḥalīb','lait'],
+['خ',"Khā'",'خَاء','kh','kh (jota espagnole)','1 point dessus',"Frottement au fond de la gorge, comme la jota espagnole ou le « ch » allemand de Bach.",'خُبْز','khubz','pain'],
+['د','Dāl','دَال','d','d','aucun point',"La pointe de la langue derrière les dents du haut, comme le « d » français.",'دَار','dār','maison'],
+['ذ','Dhāl','ذَال','dh','th (anglais this)','1 point dessus',"La pointe de la langue entre les dents, avec la voix : le « th » de l'anglais this.",'ذَهَب','dhahab','or'],
+['ر',"Rā'",'رَاء','r','r roulé','aucun point',"La pointe de la langue vibre contre le palais : r roulé.",'رَجُل','rajul','homme'],
+['ز','Zāy','زَاي','z','z','1 point dessus',"Comme le « z » français de zèbre.",'زَيْت','zayt','huile'],
+['س','Sīn','سِين','s','s','aucun point',"Comme le « s » français de sac.",'سَمَك','samak','poisson'],
+['ش','Shīn','شِين','sh','ch','3 points dessus',"Comme le « ch » français de chat.",'شَمْس','shams','soleil'],
+['ص','Ṣād','صَاد','ṣ','s emphatique','aucun point',"« s » emphatique : l'arrière de la langue se relève vers le palais, le son devient plus grave.",'صَبْر','ṣabr','patience'],
+['ض','Ḍād','ضَاد','ḍ','d emphatique','1 point dessus',"« d » emphatique : le bord de la langue s'appuie contre les molaires du haut, son grave et plein.",'ضَوْء','ḍawʾ','lumière'],
+['ط',"Ṭā'",'طَاء','ṭ','t emphatique','aucun point',"« t » emphatique : la pointe de la langue touche le palais, l'arrière de la langue relevé.",'طَالِب','ṭālib','étudiant'],
+['ظ',"Ẓā'",'ظَاء','ẓ','dh emphatique','1 point dessus',"« dh » emphatique : la langue entre les dents, l'arrière de la langue relevé.",'ظِلّ','ẓill','ombre'],
+['ع','ʿAyn','عَيْن','ʿ','ʿ (gorge, voisé)','aucun point',"Son voisé produit au milieu de la gorge en la resserrant. Ce son n'existe pas en français.",'عَيْن','ʿayn','œil'],
+['غ','Ghayn','غَيْن','gh','r grasseyé','1 point dessus',"Proche du « r » grasseyé français, produit au fond de la gorge.",'غُرْفَة','ghurfa','chambre'],
+['ف',"Fā'",'فَاء','f','f','1 point dessus',"Les dents du haut touchent la lèvre inférieure, comme le « f » français.",'فِيل','fīl','éléphant'],
+['ق','Qāf','قَاف','q','k profond','2 points dessus',"« k » profond : l'arrière de la langue touche la luette.",'قَلَم','qalam','stylo'],
+['ك','Kāf','كَاف','k','k','aucun point',"Comme le « k » français : l'arrière de la langue contre le palais.",'كِتَاب','kitāb','livre'],
+['ل','Lām','لَام','l','l','aucun point',"La pointe de la langue contre le palais, derrière les dents, comme le « l » français.",'لَيْل','layl','nuit'],
+['م','Mīm','مِيم','m','m','aucun point',"Les lèvres se ferment, comme le « m » français.",'مَاء','māʾ','eau'],
+['ن','Nūn','نُون','n','n','1 point dessus',"La pointe de la langue derrière les dents du haut, comme le « n » français.",'نُور','nūr','lumière'],
+['ه',"Hā'",'هَاء','h','h aspiré','aucun point',"Souffle léger venu du fond de la gorge, comme le « h » de l'anglais hello.",'هِلَال','hilāl','croissant de lune'],
+['و','Wāw','وَاو','w','w / ū','aucun point',"Lèvres arrondies : « w » de ouate, ou voyelle longue ū (« ou » long).",'وَرْدَة','warda','rose'],
+['ي',"Yā'",'يَاء','y','y / ī','2 points dessous',"Comme le « y » de yaourt, ou voyelle longue ī (« i » long).",'يَد','yad','main']];
+const LETTERS=RAW.map((r,i)=>{const c=r[0],nc=NC.includes(c);return {i,c,n:r[1],ar:r[2],s:r[3],t:r[4],d:r[5],art:r[6],w:r[7],wt:r[8],wf:r[9],nc,iso:c,ini:nc?c:c+TW,med:TW+c+(nc?'':TW),fin:TW+c};});
+const BYC={};LETTERS.forEach(l=>BYC[l.c]=l);
+const GROUPS=[['ب','ت','ث','ن','ي'],['ج','ح','خ'],['د','ذ'],['ر','ز'],['س','ش'],['ص','ض'],['ط','ظ'],['ع','غ'],['ف','ق']];
+const groupOf=c=>GROUPS.find(g=>g.includes(c))||[];
+const WORDS=[['بَاب','bāb','porte'],['قَلَم','qalam','stylo'],['كِتَاب','kitāb','livre'],['بَيْت','bayt','maison'],['شَمْس','shams','soleil'],['قَمَر','qamar','lune'],['مَاء','māʾ','eau'],['وَلَد','walad','garçon'],['بِنْت','bint','fille'],['نُور','nūr','lumière'],['سَمَك','samak','poisson'],['جَمَل','jamal','chameau'],['رَجُل','rajul','homme'],['يَد','yad','main'],['عَيْن','ʿayn','œil'],['خُبْز','khubz','pain'],['دَرْس','dars','leçon'],['أُمّ','umm','mère'],['أَب','ab','père'],['صَدِيق','ṣadīq','ami'],['مَدْرَسَة','madrasa','école'],['كَلْب','kalb','chien'],['وَرْدَة','warda','rose'],['تُفَّاح','tuffāḥ','pommes']].map((w,i)=>({i,ar:w[0],t:w[1],fr:w[2]}));
+const SENT=[[['هٰذَا','كِتَابٌ'],'hādhā kitābun','Ceci est un livre.'],[['الْبَيْتُ','كَبِيرٌ'],'al-baytu kabīrun','La maison est grande.'],[['أَنَا','طَالِبٌ'],'anā ṭālibun','Je suis étudiant.'],[['الْوَلَدُ','فِي','الْبَيْتِ'],'al-waladu fi l-bayti','Le garçon est dans la maison.'],[['الشَّمْسُ','جَمِيلَةٌ'],'ash-shamsu jamīlatun','Le soleil est beau.'],[['هٰذِهِ','بِنْتٌ'],'hādhihi bintun','Ceci est une fille.'],[['أَشْرَبُ','الْمَاءَ'],'ashrabu l-māʾa',"Je bois l'eau."],[['اسْمِي','أَحْمَدُ'],'ismī aḥmadu',"Je m'appelle Ahmed."],[['الْقَلَمُ','عَلَى','الْكِتَابِ'],'al-qalamu ʿalā l-kitābi','Le stylo est sur le livre.'],[['أُمِّي','فِي','الْمَطْبَخِ'],'ummī fi l-maṭbakhi','Ma mère est dans la cuisine.']].map((s,i)=>({i,w:s[0],ar:s[0].join(' '),t:s[1],fr:s[2]}));
+const QV=[['ٱللَّه','Allāh','Allah'],['رَبّ','rabb','Seigneur'],['يَوْم','yawm','jour'],['قَالَ','qāla','il a dit'],['أَرْض','arḍ','terre'],['سَمَاء','samāʾ','ciel'],['نَاس','nās','les gens'],['كِتَاب','kitāb','Livre, Écriture'],['رَحْمَة','raḥma','miséricorde'],['قَلْب','qalb','cœur'],['عِلْم','ʿilm','savoir'],['قُلْ','qul','dis'],['حَقّ','ḥaqq','vérité'],['آيَة','āya','signe, verset'],['صَلَاة','ṣalāt','prière']].map((w,i)=>({i,ar:w[0],t:w[1],fr:w[2]}));
+const SUKUN=[['مِنْ','min'],['قُلْ','qul'],['لَمْ','lam'],['عَنْ','ʿan'],['هَلْ','hal'],['بَلْ','bal'],['كَمْ','kam'],['قَدْ','qad']];
+const SHADDA=[['رَبّ','rabb','rab'],['أُمّ','umm','um'],['ثُمَّ','thumma','thuma'],['عَلَّمَ','ʿallama','ʿalama'],['حَجّ','ḥajj','ḥaj'],['مَدَّ','madda','mada'],['كُلّ','kull','kul'],['جَنَّة','janna','jana']];
+const H={fatha:{m:'\u064E',v:'a',n:'Fatha',d:"petit trait au-dessus de la lettre"},kasra:{m:'\u0650',v:'i',n:'Kasra',d:"petit trait en dessous de la lettre"},damma:{m:'\u064F',v:'u',n:'Damma',d:"petite boucle (comme un و) au-dessus"}};
+const LONG={fatha:['ا','ā','Alif'],kasra:['ي','ī','Yā'],damma:['و','ū','Wāw']};
+const SURAHS={
+fatiha:{num:1,t:'Al-Fatiha',ar:'الفَاتِحَة',fr:"L'Ouverture",id:'12a',bas:false,v:[
+['بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ','Bismi llāhi r-raḥmāni r-raḥīm',"Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux."],
+['ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ','Al-ḥamdu lillāhi rabbi l-ʿālamīn',"Louange à Allah, Seigneur de l'univers."],
+['ٱلرَّحْمَٰنِ ٱلرَّحِيمِ','Ar-raḥmāni r-raḥīm','Le Tout Miséricordieux, le Très Miséricordieux,'],
+['مَٰلِكِ يَوْمِ ٱلدِّينِ','Māliki yawmi d-dīn','Maître du Jour de la rétribution.'],
+['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','Iyyāka naʿbudu wa iyyāka nastaʿīn',"C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours."],
+['ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ','Ihdinā ṣ-ṣirāṭa l-mustaqīm','Guide-nous dans le droit chemin,'],
+['صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ','Ṣirāṭa lladhīna anʿamta ʿalayhim ghayri l-maghḍūbi ʿalayhim wa lā ḍ-ḍāllīn','le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.']]},
+ikhlas:{num:112,t:'Al-Ikhlas',ar:'الإِخْلَاص',fr:'Le Monothéisme pur',id:'12b',bas:true,v:[
+['قُلْ هُوَ ٱللَّهُ أَحَدٌ','Qul huwa llāhu aḥad','Dis : « Il est Allah, Unique.'],
+['ٱللَّهُ ٱلصَّمَدُ','Allāhu ṣ-ṣamad','Allah, Le Seul à être imploré pour ce que nous désirons.'],
+['لَمْ يَلِدْ وَلَمْ يُولَدْ','Lam yalid wa lam yūlad',"Il n'a jamais engendré, n'a pas été engendré non plus."],
+['وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ','Wa lam yakun lahū kufuwan aḥad','Et nul n\'est égal à Lui. »']]},
+falaq:{num:113,t:'Al-Falaq',ar:'الفَلَق',fr:"L'Aube naissante",id:'12c',bas:true,v:[
+['قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ','Qul aʿūdhu bi-rabbi l-falaq',"Dis : « Je cherche protection auprès du Seigneur de l'aube naissante,"],
+['مِن شَرِّ مَا خَلَقَ','Min sharri mā khalaq',"contre le mal des êtres qu'Il a créés,"],
+['وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ','Wa min sharri ghāsiqin idhā waqab',"contre le mal de l'obscurité quand elle s'approfondit,"],
+['وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ','Wa min sharri n-naffāthāti fi l-ʿuqad','contre le mal de celles qui soufflent sur les nœuds,'],
+['وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ','Wa min sharri ḥāsidin idhā ḥasad',"et contre le mal de l'envieux quand il envie. »"]]},
+nas:{num:114,t:'An-Nas',ar:'النَّاس',fr:'Les Hommes',id:'12d',bas:true,v:[
+['قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ','Qul aʿūdhu bi-rabbi n-nās','Dis : « Je cherche protection auprès du Seigneur des hommes.'],
+['مَلِكِ ٱلنَّاسِ','Maliki n-nās','Le Souverain des hommes,'],
+['إِلَٰهِ ٱلنَّاسِ','Ilāhi n-nās','Dieu des hommes,'],
+['مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ','Min sharri l-waswāsi l-khannās','contre le mal du mauvais conseiller, furtif,'],
+['ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ','Alladhī yuwaswisu fī ṣudūri n-nās','qui souffle le mal dans les poitrines des hommes,'],
+['مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ','Mina l-jinnati wa n-nās','qu\'il soit un djinn, ou un être humain. »']]}};
+const DOUAS=[
+{t:'Avant de manger',ar:'بِسْمِ اللَّهِ',ph:'Bismillāh',fr:"Au nom d'Allah."},
+{t:'Après avoir mangé',ar:'الْحَمْدُ لِلَّهِ',ph:'Al-ḥamdu lillāh','fr':'Louange à Allah.'},
+{t:'Au matin',ar:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ',ph:'Aṣbaḥnā wa aṣbaḥa l-mulku lillāh','fr':'Nous voici au matin, et le royaume appartient à Allah.'},
+{t:'Au soir',ar:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ',ph:'Amsaynā wa amsā l-mulku lillāh','fr':'Nous voici au soir, et le royaume appartient à Allah.'},
+{t:'Après la prière (3 fois)',ar:'أَسْتَغْفِرُ اللَّهَ',ph:'Astaghfiru llāh','fr':"Je demande pardon à Allah."},
+{t:'Invocation coranique (2:201)',ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',ph:'Rabbanā ātinā fi d-dunyā ḥasanatan wa fi l-ākhirati ḥasanatan wa qinā ʿadhāba n-nār',fr:"Seigneur ! Accorde-nous belle part ici-bas, et belle part aussi dans l'au-delà ; et protège-nous du châtiment du Feu.",ayah:[2,201]}];
+const TAJWID=[
+{t:'Madd naturel',ex:'ٱلرَّحِيمِ',d:"Une voyelle longue (ا، و، ي) se prolonge sur 2 temps, ni plus ni moins."},
+{t:'Ghunna',ex:'ٱلنَّاسِ',d:"Le nūn ou le mīm portant une chadda se nasalise sur environ 2 temps."},
+{t:'Qalqala',ex:'لَمْ يَلِدْ',d:"Les lettres ق ط ب ج د portant un soukoun produisent un léger rebond sonore."},
+{t:'Lām solaire',ex:'ٱلرَّحْمَٰنِ',d:"Devant une lettre solaire, le lām de « al » ne se prononce pas et la lettre suivante est doublée : ar-raḥmān."}];
+const LEVELS=[
+{n:1,t:'Alphabet arabe',ar:'الحُرُوف',d:'Les 28 lettres, leur son et la différence entre les points.',letters:true,ls:[
+{id:'1a',t:'Lettres 1 à 7',s:'ا → خ',gen:['l2n','n2l','listen'],pool:[0,7]},
+{id:'1b',t:'Lettres 8 à 14',s:'د → ص',gen:['l2n','n2l','listen'],pool:[7,14]},
+{id:'1c',t:'Lettres 15 à 21',s:'ض → ق',gen:['l2n','n2l','listen'],pool:[14,21]},
+{id:'1d',t:'Lettres 22 à 28',s:'ك → ي',gen:['l2n','n2l','listen'],pool:[21,28]},
+{id:'1e',t:'Lettres similaires',s:'Différencier par les points',gen:['similar','similar','missing']},
+{id:'1t',t:'Test du niveau',s:'80 % pour le certificat',test:1,gen:['l2n','n2l','listen','similar','missing']}]},
+{n:2,t:'Écriture des lettres',ar:'الكِتَابَة',d:'Sens du tracé, reproduction avec puis sans modèle.',ls:[
+{id:'2a',t:'Tracer avec modèle',s:'5 tracés réussis',write:{kind:'letter',model:true},need:['model',5]},
+{id:'2b',t:'Tracer sans modèle',s:'5 tracés réussis',write:{kind:'letter',model:false},need:['free',5]}]},
+{n:3,t:'Voyelles courtes',ar:'الحَرَكَات',d:'Fatha, kasra et damma : lire et écouter les syllabes.',ls:[
+{id:'3a',t:'La fatha',s:'Le son « a »',gen:['hFatha']},
+{id:'3b',t:'La kasra',s:'Le son « i »',gen:['hKasra']},
+{id:'3c',t:'La damma',s:'Le son « u »',gen:['hDamma']},
+{id:'3t',t:'Test : les trois voyelles',s:'Lecture et écoute',test:1,gen:['hAny','hListen']}]},
+{n:4,t:'Lettres attachées',ar:'الحُرُوف المُتَّصِلَة',d:'Formes isolée, initiale, médiane et finale.',ls:[
+{id:'4a',t:'Les quatre formes',s:'Reconnaître la position',gen:['formWhich','formMatch']},
+{id:'4b',t:'Lettres qui ne s\'attachent pas',s:'ا د ذ ر ز و',gen:['nonConn']},
+{id:'4c',t:'Repérer dans un mot',s:'Lettres attachées en contexte',gen:['inWord']},
+{id:'4d',t:'Écrire les formes',s:'3 tracés réussis',write:{kind:'form',model:true},need:['form',3]},
+{id:'4t',t:'Test du niveau',s:'80 % pour le certificat',test:1,gen:['formWhich','formMatch','nonConn','inWord']}]},
+{n:5,t:'Voyelles longues',ar:'حُرُوف المَدّ',d:'Alif, waw et ya : distinguer courtes et longues.',ls:[
+{id:'5a',t:'Alif, Waw, Ya',s:'ā, ū, ī',gen:['longSound']},
+{id:'5b',t:'Courte ou longue ?',s:'Écoute et lecture',gen:['shortLong']},
+{id:'5t',t:'Test du niveau',s:'80 % pour le certificat',test:1,gen:['longSound','shortLong']}]},
+{n:6,t:'Signes complémentaires',ar:'العَلَامَات',d:'Soukoun, chadda, tanwin et hamza.',ls:[
+{id:'6a',t:'Le soukoun',s:'Consonne sans voyelle',gen:['sukun']},
+{id:'6b',t:'La chadda',s:'Consonne doublée',gen:['shadda']},
+{id:'6c',t:'Le tanwin',s:'an, in, un',gen:['tanwin']},
+{id:'6d',t:'Reconnaître les signes',s:'Avec la hamza',gen:['signName']},
+{id:'6t',t:'Test du niveau',s:'80 % pour le certificat',test:1,gen:['sukun','shadda','tanwin','signName']}]},
+{n:7,t:'Lecture des mots',ar:'قِرَاءَة الكَلِمَات',d:'Mots simples, assemblage des lettres, vocabulaire courant.',ls:[
+{id:'7a',t:'Lire des mots',s:'Choisir la bonne lecture',gen:['wordRead']},
+{id:'7b',t:'Sens des mots',s:'Vocabulaire courant',gen:['wordMeaning']},
+{id:'7c',t:'Assembler les lettres',s:'Former un mot',gen:['wordBuild']},
+{id:'7t',t:'Test du niveau',s:'80 % pour le certificat',test:1,gen:['wordRead','wordMeaning','wordBuild']}]},
+{n:8,t:'Écriture des mots',ar:'كِتَابَة الكَلِمَات',d:'Dictée audio, reconstruction et écriture manuscrite.',ls:[
+{id:'8a',t:'Dictée audio',s:'Écouter et reconstruire',gen:['dictation']},
+{id:'8b',t:'Écrire un mot',s:'3 tracés réussis',write:{kind:'word',model:true},need:['word',3]}]},
+{n:9,t:'Lecture des phrases',ar:'قِرَاءَة الجُمَل',d:'Phrases simples, compréhension, lecture sans phonétique.',ls:[
+{id:'9a',t:'Comprendre une phrase',s:'Lecture et traduction',gen:['sentMeaning']},
+{id:'9b',t:'Compléter une phrase',s:'Le mot manquant',gen:['sentComplete']},
+{id:'9t',t:'Test du niveau',s:'80 % pour le certificat',test:1,gen:['sentMeaning','sentComplete']}]},
+{n:10,t:'Vocabulaire coranique',ar:'مُفْرَدَات القُرْآن',d:'Mots fréquents du Coran, prononciation et traduction.',ls:[
+{id:'10a',t:'Mots fréquents',s:'15 mots essentiels',gen:['qv']},
+{id:'10t',t:'Test du niveau',s:'80 % pour le certificat',test:1,gen:['qv']}]},
+{n:11,t:'Lecture des douas',ar:'الأَدْعِيَة',d:'Matin, soir, quotidien et après la prière.',ls:[
+{id:'11a',t:'Douas du quotidien',s:'6 invocations',reader:{kind:'doua'}}]},
+{n:12,t:'Lecture du Coran',ar:'القُرْآن الكَرِيم',d:'Sourates courtes verset par verset, initiation au Tajwid.',ls:[
+{id:'12a',t:'Al-Fatiha',s:'7 versets',reader:{kind:'surah',key:'fatiha'}},
+{id:'12b',t:'Al-Ikhlas',s:'4 versets',reader:{kind:'surah',key:'ikhlas'}},
+{id:'12c',t:'Al-Falaq',s:'5 versets',reader:{kind:'surah',key:'falaq'}},
+{id:'12d',t:'An-Nas',s:'6 versets',reader:{kind:'surah',key:'nas'}}]}];
+const ALL_LESSONS=[];LEVELS.forEach(lv=>lv.ls.forEach(ls=>ALL_LESSONS.push({lv,ls})));
+const BADGES=[
+['first','Premier pas','Une leçon terminée'],['perfect','Sans faute','100 % à une leçon'],['streak3','Régulier','3 jours de suite'],
+['streak7','Assidu','7 jours de suite'],['alpha14','Mi-alphabet','14 lettres maîtrisées'],['alpha28','Alphabet complet','28 lettres maîtrisées'],
+['writer','Calligraphe','Un tracé à 75 %+'],['fatiha','Al-Fatiha','Sourate lue'],['xp500','500 XP','Persévérance']];
+const RANKS=[['Débutant','مُبْتَدِئ',0],['Apprenti','مُتَعَلِّم',200],['Lecteur','قَارِئ',600],['Lecteur confirmé','قَارِئ مُتْقِن',1200],['Avancé','مُتَقَدِّم',2200],['Expert','مَاهِر',3500]];
+const DAY=86400000, INTERVALS=[0,1,3,7,14,30];
+const STORE='monarabe.v1';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const others=(arr,ex,n)=>shuffle(arr.filter(x=>!ex.includes(x))).slice(0,n);
+const strip=s=>s.replace(/[\u064B-\u0652\u0670\u0640]/g,'');
+const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;};
+const CONS=LETTERS.filter(l=>l.c!=='ا');
+const CONNECT=LETTERS.filter(l=>!l.nc);
+const mk=o=>({kind:'mcq',...o,choices:o.noShuffle?o.choices:shuffle(o.choices)});
+const syl=(L,h)=>L.c+H[h].m;
+const sylT=(L,h)=>L.s+H[h].v;
+const FORMN={iso:'Isolée',ini:'Initiale',med:'Médiane',fin:'Finale'};
+function letterPool(c){return c.letter?[c.letter]:(c.pool||LETTERS);}
+const G={
+l2n:c=>{const L=pick(letterPool(c));return mk({instr:'Quel est le nom de cette lettre ?',ar:L.c,big:1,say:L.ar,item:'L:'+L.c,choices:[{fr:L.n,ok:1},...others(LETTERS,[L],3).map(x=>({fr:x.n}))],explain:`${L.c} se nomme ${L.n}, son « ${L.t} ». Repère : ${L.d}.`});},
+n2l:c=>{const L=pick(letterPool(c));const g=groupOf(L.c).filter(x=>x!==L.c).map(x=>BYC[x]);const d=[...shuffle(g),...others(LETTERS,[L,...g],3)].slice(0,3);return mk({instr:`Quelle lettre est « ${L.n} » ?`,item:'L:'+L.c,choices:[{ar:L.c,ok:1},...d.map(x=>({ar:x.c}))],explain:`${L.n} s'écrit ${L.c} : ${L.d}.`});},
+listen:c=>{const L=pick(letterPool(c));return mk({instr:'Écoute et choisis la lettre entendue',say:L.ar,auto:1,item:'L:'+L.c,choices:[{ar:L.c,ok:1},...others(LETTERS,[L],3).map(x=>({ar:x.c}))],explain:`Tu as entendu « ${L.n} » : ${L.c}.`});},
+similar:c=>{let g=c.letter&&groupOf(c.letter.c).length?groupOf(c.letter.c):pick(GROUPS);const L=c.letter&&g.includes(c.letter.c)?c.letter:BYC[pick(g)];let ch=g.slice(0,4).map(x=>BYC[x]);if(!ch.includes(L))ch[0]=L;if(ch.length<3)ch=ch.concat(others(LETTERS,ch,3-ch.length));return mk({instr:`Trouve la lettre « ${L.n} »`,sub:'Observe bien les points',item:'L:'+L.c,choices:ch.map(x=>({ar:x.c,ok:x===L?1:0})),explain:ch.map(x=>`${x.c} ${x.n} : ${x.d}`).join(' · ')});},
+missing:c=>{const i=Math.floor(Math.random()*25);const seq=LETTERS.slice(i,i+4);const k=Math.floor(Math.random()*4);const L=seq[k];return mk({instr:"Quelle lettre manque dans l'ordre de l'alphabet ?",ar:seq.map((x,j)=>j===k?'؟':x.c).join('  '),fs:'calc(48px * var(--ar))',item:'L:'+L.c,choices:[{ar:L.c,ok:1},...others(LETTERS,[L],3).map(x=>({ar:x.c}))],explain:`Ordre (de droite à gauche) : ${seq.map(x=>x.c).join(' ')}. La lettre manquante est ${L.n}.`});},
+haraka:(c,h)=>{const L=c.letter&&c.letter.c!=='ا'?c.letter:pick(CONS);const o=pick(CONS.filter(x=>x!==L));const alt=['fatha','kasra','damma'];const ch=[...alt.map(v=>({L,v})),{L:o,v:h}];const hh=H[h];const ex=`La ${hh.n} (${hh.d}) donne le son « ${hh.v} » : ${syl(L,h)} se lit « ${sylT(L,h)} ».`;if(Math.random()<.5)return mk({instr:'Comment se lit cette syllabe ?',ar:syl(L,h),big:1,say:syl(L,h),item:'Y:'+L.c,choices:ch.map(x=>({fr:sylT(x.L,x.v),ok:x.L===L&&x.v===h?1:0})),explain:ex});return mk({instr:`Quelle syllabe se lit « ${sylT(L,h)} » ?`,item:'Y:'+L.c,choices:ch.map(x=>({ar:syl(x.L,x.v),ok:x.L===L&&x.v===h?1:0})),explain:ex});},
+hFatha:c=>G.haraka(c,'fatha'),hKasra:c=>G.haraka(c,'kasra'),hDamma:c=>G.haraka(c,'damma'),hAny:c=>G.haraka(c,pick(['fatha','kasra','damma'])),
+hListen:c=>{const L=pick(CONS),h=pick(['fatha','kasra','damma']);return mk({instr:'Écoute et choisis la syllabe',say:syl(L,h),auto:1,item:'Y:'+L.c,choices:['fatha','kasra','damma'].map(v=>({ar:syl(L,v),ok:v===h?1:0})),explain:`On entend « ${sylT(L,h)} » : ${H[h].n} (${H[h].d}).`});},
+formWhich:c=>{const L=c.letter&&!c.letter.nc?c.letter:pick(CONNECT);const f=pick(['ini','med','fin']);const d={ini:"Forme initiale : la lettre est reliée seulement à gauche (début de mot).",med:"Forme médiane : la lettre est reliée des deux côtés (milieu de mot).",fin:"Forme finale : la lettre est reliée seulement à droite (fin de mot)."};return mk({instr:'Dans quelle position est cette lettre ?',ar:L[f],big:1,item:'F:'+L.c,noShuffle:1,choices:['iso','ini','med','fin'].map(k=>({fr:FORMN[k],ok:k===f?1:0})),explain:`${d[f]} Lettre : ${L.n} (${L.c}).`});},
+formMatch:c=>{const L=c.letter&&!c.letter.nc?c.letter:pick(CONNECT);const f=pick(['ini','med','fin']);const g=groupOf(L.c).filter(x=>x!==L.c).map(x=>BYC[x]);const d=[...shuffle(g),...others(LETTERS,[L,...g],3)].slice(0,3);return mk({instr:'Quelle est la forme isolée de cette lettre ?',ar:L[f],big:1,item:'F:'+L.c,choices:[{ar:L.c,ok:1},...d.map(x=>({ar:x.c}))],explain:`${L[f]} est la forme ${FORMN[f].toLowerCase()} de ${L.c} (${L.n}).`});},
+nonConn:c=>{const L=BYC[pick(NC.split(''))];return mk({instr:"Laquelle ne s'attache jamais à la lettre suivante ?",item:'F:'+L.c,choices:[{ar:L.c,ok:1},...others(CONNECT,[],3).map(x=>({ar:x.c}))],explain:"Six lettres ne se relient jamais à la lettre qui les suit (à leur gauche) : ا د ذ ر ز و. Le mot est alors coupé après elles."});},
+inWord:c=>{const W=pick(WORDS.filter(w=>strip(w.ar).length>=3));const s=Array.from(strip(W.ar)).map(x=>'أإآ'.includes(x)?'ا':x);const pos=pick([0,s.length-1]);const L=BYC[s[pos]];return mk({instr:pos===0?'Quelle est la première lettre de ce mot (à droite) ?':'Quelle est la dernière lettre de ce mot (à gauche) ?',ar:W.ar,fs:'calc(60px * var(--ar))',item:'F:'+L.c,choices:[{ar:L.c,ok:1},...others(LETTERS,[L,...s.map(x=>BYC[x])],3).map(x=>({ar:x.c}))],explain:`${W.ar} (${W.t}, « ${W.fr} ») : la lettre ${pos===0?'initiale':'finale'} est ${L.c} (${L.n}).`});},
+longSound:c=>{const L=pick(CONS.filter(x=>!'اوي'.includes(x.c)));const h=pick(['fatha','kasra','damma']);const lg=LONG[h];const ar=syl(L,h)+lg[0];const ch=['fatha','kasra','damma'].map(v=>({fr:L.s+LONG[v][1],ok:v===h?1:0}));ch.push({fr:sylT(L,h),ok:0});return mk({instr:'Comment se lit cette syllabe ?',ar,big:1,say:ar,item:'Y:'+L.c,choices:ch,explain:`${H[h].n} + ${lg[2]} (${lg[0]}) = voyelle longue « ${lg[1]} », tenue 2 temps : ${ar} = ${L.s}${lg[1]}.`});},
+shortLong:c=>{const L=pick(CONS.filter(x=>!'اوي'.includes(x.c)));const h=pick(['fatha','kasra','damma']);const lng=Math.random()<.5;const ar=syl(L,h)+(lng?LONG[h][0]:'');return mk({instr:'Voyelle courte ou longue ?',ar,big:1,say:ar,item:'Y:'+L.c,noShuffle:1,choices:[{fr:'Courte',ok:lng?0:1},{fr:'Longue',ok:lng?1:0}],explain:lng?`${LONG[h][2]} après la ${H[h].n} allonge le son : « ${L.s}${LONG[h][1]} ».`:`Aucune lettre de prolongation après la ${H[h].n} : son court « ${sylT(L,h)} ».`});},
+sukun:c=>{const w=pick(SUKUN);const base=w[1];const o=pick(SUKUN.filter(x=>x!==w))[1];return mk({instr:'Comment se lit ce mot ?',ar:w[0],fs:'calc(64px * var(--ar))',say:w[0],item:'G:sukun',choices:[{fr:base,ok:1},{fr:base+'a'},{fr:base+'u'},{fr:o}],explain:`Le soukoun (petit rond ْ) indique une consonne sans voyelle : ${w[0]} = ${base}.`});},
+shadda:c=>{const w=pick(SHADDA);const o=others(SHADDA,[w],2).map(x=>x[1]);return mk({instr:'Comment se lit ce mot ?',ar:w[0],fs:'calc(64px * var(--ar))',say:w[0],item:'G:shadda',choices:[{fr:w[1],ok:1},{fr:w[2]},...o.map(x=>({fr:x}))],explain:`La chadda (ّ) double la consonne : ${w[0]} se lit « ${w[1]} » et non « ${w[2]} ».`});},
+tanwin:c=>{const L=pick(CONS.filter(x=>x.c!=='ء'));const T=[['\u064C','un'],['\u064D','in'],['\u064B\u0627','an']];const t=pick(T);const ar=L.c+t[0];return mk({instr:'Comment se lit cette syllabe ?',ar,big:1,say:ar,item:'G:tanwin',choices:[...T.map(x=>({fr:L.s+x[1],ok:x===t?1:0})),{fr:L.s+t[1][0]}],explain:`Le tanwin double la voyelle finale et ajoute un « n » : ${ar} = ${L.s}${t[1]}.`});},
+signName:c=>{const S=[['بْ','Soukoun',"Petit rond : pas de voyelle."],['بّ','Chadda',"Petit « w » : consonne doublée."],['بٌ','Tanwin',"Voyelle doublée : ajoute « n »."],['ء','Hamza',"Petite tête de ع : arrêt glottal, comme la coupure dans « a-ha »."]];const s=pick(S);return mk({instr:'Quel est ce signe ?',ar:s[0],big:1,item:'G:signs',choices:S.map(x=>({fr:x[1],ok:x===s?1:0})),explain:`${s[1]} : ${s[2]}`});},
+wordRead:c=>{const W=c.word||pick(WORDS);return mk({instr:'Comment se lit ce mot ?',ar:W.ar,fs:'calc(64px * var(--ar))',say:W.ar,item:'W:'+W.i,choices:[{fr:W.t,ok:1},...others(WORDS,[W],3).map(x=>({fr:x.t}))],explain:`${W.ar} se lit « ${W.t} » et signifie « ${W.fr} ».`});},
+wordMeaning:c=>{const W=c.word||pick(WORDS);return mk({instr:'Que signifie ce mot ?',ar:W.ar,fs:'calc(64px * var(--ar))',say:W.ar,ph:W.t,item:'W:'+W.i,choices:[{fr:W.fr,ok:1},...others(WORDS,[W],3).map(x=>({fr:x.fr}))],explain:`${W.ar} (${W.t}) = « ${W.fr} ».`});},
+wordBuild:c=>{const W=c.word||pick(WORDS.filter(w=>strip(w.ar).length<=5));const ans=strip(W.ar);return {kind:'order',instr:`Forme le mot « ${W.fr} »`,sub:W.t,say:W.ar,item:'W:'+W.i,answer:ans,tiles:shuffle(Array.from(ans).map((ch,k)=>({ch,k}))),explain:`${W.ar} (${W.t}) s'écrit ${Array.from(ans).join(' + ')}. Les lettres se relient automatiquement.`};},
+dictation:c=>{const W=pick(WORDS.filter(w=>strip(w.ar).length<=5));const q=G.wordBuild({word:W});return {...q,instr:'Écoute et reconstruis le mot',sub:'',auto:1};},
+sentMeaning:c=>{const S=pick(SENT);return mk({instr:'Que signifie cette phrase ?',ar:S.ar,fs:'calc(40px * var(--ar))',say:S.ar,ph:S.t,item:'S:'+S.i,choices:[{fr:S.fr,ok:1},...others(SENT,[S],3).map(x=>({fr:x.fr}))],explain:`${S.ar} — ${S.t} — « ${S.fr} »`});},
+sentComplete:c=>{const S=pick(SENT);const idx=Math.floor(Math.random()*S.w.length);const ans=S.w[idx];const pool=[...new Set(SENT.flatMap(x=>x.w))].filter(x=>x!==ans);return mk({instr:'Complète la phrase',ar:S.w.map((x,j)=>j===idx?'_____':x).join(' '),fs:'calc(40px * var(--ar))',sub:S.fr,item:'S:'+S.i,choices:[{ar:ans,ok:1},...shuffle(pool).slice(0,3).map(x=>({ar:x}))],explain:`${S.ar} — « ${S.fr} »`});},
+qv:c=>{const W=pick(QV);if(Math.random()<.5)return mk({instr:'Que signifie ce mot du Coran ?',ar:W.ar,fs:'calc(64px * var(--ar))',say:W.ar,ph:W.t,item:'Q:'+W.i,choices:[{fr:W.fr,ok:1},...others(QV,[W],3).map(x=>({fr:x.fr}))],explain:`${W.ar} (${W.t}) = « ${W.fr} ».`});return mk({instr:`Quel mot signifie « ${W.fr} » ?`,item:'Q:'+W.i,choices:[{ar:W.ar,ok:1},...others(QV,[W],3).map(x=>({ar:x.ar}))],explain:`« ${W.fr} » se dit ${W.ar} (${W.t}).`});}
+};
+function freshP(settings){return {xp:0,streak:0,lastDay:null,days:{},lessons:{},mastered:{},srs:{},badges:{},certs:{},ws:{model:0,free:0,word:0,form:0},weekXp:{},weekWrites:{},sessions:0,settings:settings||{goal:15,reminder:'19:00',size:'m',phon:true,trans:true,speed:1,theme:'light'}};}
+
+class Component extends DCLogic {
+  state={screen:'home',tab:'home',levelN:1,letterIdx:0,quiz:null,res:null,write:{kind:'letter',idx:1,form:'ini',word:0,model:true,tool:'pen',res:null,reveal:false},reader:null,playing:-1,playAll:false,repeat:false,splash:true,toast:'',confirmReset:false,certView:null,lettersBack:'learn',p:freshP()};
+  strokes=[];
+  componentDidMount(){
+    try{const s=localStorage.getItem(STORE);if(s){const p=JSON.parse(s);const f=freshP();this.setState({p:{...f,...p,ws:{...f.ws,...(p.ws||{})},settings:{...f.settings,...(p.settings||{})}}});}}catch(e){}
+    this.tick=setInterval(()=>{if(document.hidden)return;this.upd(p=>{const k=dkey();p.days[k]=(p.days[k]||0)+15;},true);},15000);
+    this.onResize=()=>this.setupCanvas();window.addEventListener('resize',this.onResize);
+    if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{this.voices=speechSynthesis.getVoices();};}
+    this.audio=new Audio();this.audio.onended=()=>this.onAudioEnd();this.st=setTimeout(()=>this.setState({splash:false}),1800);
+  }
+  componentWillUnmount(){clearInterval(this.tick);window.removeEventListener('resize',this.onResize);this.audio&&this.audio.pause();}
+  componentDidUpdate(pp,ps){document.body.style.background=this.state.p.settings.theme==='dark'?'#03211D':'#FAF7F0';}
+  upd(fn,silent){const p=JSON.parse(JSON.stringify(this.state.p));fn(p);const nb=silent?[]:this.checkBadges(p);try{localStorage.setItem(STORE,JSON.stringify(p));}catch(e){}this.setState({p});return nb;}
+  checkBadges(p){const got=[];const m=this.masteredOf(p).length;const s=this.streakOf(p);const cond={first:p.sessions>=1,perfect:!!p._perfect,streak3:s>=3,streak7:s>=7,alpha14:m>=14,alpha28:m>=28,writer:!!p._writer,fatiha:(p.lessons['12a']||0)>=60,xp500:p.xp>=500};BADGES.forEach(([id,t,d])=>{if(cond[id]&&!p.badges[id]){p.badges[id]=dkey();got.push({t,d});}});return got;}
+  markActive(p){const t=dkey(),y=dkey(new Date(Date.now()-DAY));if(p.lastDay===t)return;p.streak=p.lastDay===y?p.streak+1:1;p.lastDay=t;}
+  streakOf(p){const t=dkey(),y=dkey(new Date(Date.now()-DAY));return (p.lastDay===t||p.lastDay===y)?p.streak:0;}
+  masteredOf(p){return LETTERS.filter(l=>p.mastered[l.c]||((p.srs['L:'+l.c]||{}).b>=3)).map(l=>l.c);}
+  srs(p,key,ok){if(!key)return;const s=p.srs[key]||{b:0,e:0,n:0};s.n++;if(ok)s.b=Math.min(s.b+1,5);else{s.b=0;s.e++;}s.due=Date.now()+INTERVALS[s.b]*DAY;p.srs[key]=s;}
+  say(t){if(!t)return;if(!window.speechSynthesis){this.flash("Synthèse vocale indisponible sur ce navigateur.");return;}const v=(this.voices||speechSynthesis.getVoices()).find(x=>/^ar/i.test(x.lang));const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'ar-SA';if(v)u.voice=v;else this.flash("Aucune voix arabe installée sur l'appareil : ajoutez-en une dans les réglages système.");u.rate=0.8*(this.state.p.settings.speed||1);speechSynthesis.cancel();speechSynthesis.speak(u);}
+  flash(m){this.setState({toast:m});clearTimeout(this.tt);this.tt=setTimeout(()=>this.setState({toast:''}),3200);}
+  go(screen,tab){if(this.audio)this.audio.pause();this.setState({screen,tab:tab||this.state.tab,playing:-1,playAll:false});window.scrollTo(0,0);}
+  lessonDone(p,id){return (p.lessons[id]||0)>=60;}
+  todayLesson(p){const x=ALL_LESSONS.find(({ls})=>!this.lessonDone(p,ls.id))||ALL_LESSONS[0];return x;}
+  openLesson(lv,ls){
+    if(ls.gen)return this.startQuiz({title:`Niveau ${lv.n} · ${ls.t}`,lessonId:ls.id,levelN:lv.n,test:ls.test,gen:ls.gen,pool:ls.pool?LETTERS.slice(ls.pool[0],ls.pool[1]):null,n:ls.test?12:8});
+    if(ls.write){this.setState(s=>({levelN:lv.n,write:{...s.write,kind:ls.write.kind,model:ls.write.model,res:null,reveal:false}}),()=>{this.strokes=[];this.go('write','write');});return;}
+    if(ls.reader){this.setState({levelN:lv.n,reader:{...ls.reader,id:ls.id}});this.go('reader','learn');}
+  }
+  startQuiz(cfg){const qs=[];for(let k=0;k<cfg.n;k++){let q=null;for(let t=0;t<5&&!q;t++){try{q=cfg.make?cfg.make(k):G[pick(cfg.gen)]({pool:cfg.pool,letter:cfg.letter});}catch(e){q=null;}}if(q)qs.push(q);}
+    this.setState({quiz:{...cfg,qs,i:0,sel:-1,answered:false,ok:false,correct:0,built:[],start:Date.now()}});this.go('quiz');
+    if(qs[0]&&qs[0].auto)setTimeout(()=>this.say(qs[0].say),400);}
+  answer(ci){const z=this.state.quiz;if(z.answered)return;const q=z.qs[z.i];const ok=!!q.choices[ci].ok;this.upd(p=>this.srs(p,q.item,ok),true);this.setState({quiz:{...z,sel:ci,answered:true,ok,correct:z.correct+(ok?1:0)}});}
+  checkOrder(){const z=this.state.quiz;if(z.answered||!z.built.length)return;const q=z.qs[z.i];const ok=z.built.map(k=>q.tiles[k].ch).join('')===q.answer;this.upd(p=>this.srs(p,q.item,ok),true);this.setState({quiz:{...z,answered:true,ok,correct:z.correct+(ok?1:0)}});}
+  nextQ(){const z=this.state.quiz;if(z.i+1>=z.qs.length)return this.finishQuiz();const q=z.qs[z.i+1];this.setState({quiz:{...z,i:z.i+1,sel:-1,answered:false,ok:false,built:[]}});if(q.auto)setTimeout(()=>this.say(q.say),300);}
+  finishQuiz(){const z=this.state.quiz;const total=z.qs.length;const pct=Math.round(100*z.correct/total);const xp=z.correct*10+(pct===100?20:0);let cert=null;
+    const nb=this.upd(p=>{p.xp+=xp;const wk=dkey(weekStart());p.weekXp[wk]=(p.weekXp[wk]||0)+xp;p.sessions++;if(pct===100)p._perfect=true;if(z.lessonId)p.lessons[z.lessonId]=Math.max(p.lessons[z.lessonId]||0,pct);if(z.test&&pct>=80&&!p.certs[z.levelN]){p.certs[z.levelN]=dkey();cert=LEVELS[z.levelN-1];}this.markActive(p);});
+    const msg=pct>=80?'Très bon travail. Continue à ce rythme.':pct>=50?'Bonne séance. Les erreurs sont ajoutées à tes révisions.':'Chaque erreur fait progresser. Elles reviendront dans tes révisions.';
+    this.setState({res:{pct,correct:z.correct,total,xp,msg,badges:nb,cert:cert?`Niveau ${cert.n} · ${cert.t}`:'',title:z.title}});this.go('result');}
+  dueKeys(p){const now=Date.now();return Object.entries(p.srs).filter(([k,s])=>s.due<=now&&(s.e>0)).sort((a,b)=>b[1].e-a[1].e).map(([k])=>k);}
+  qFromKey(k){const [t,v]=[k.slice(0,1),k.slice(2)];if(t==='L')return G[pick(['l2n','n2l','listen','similar'])]({letter:BYC[v]});if(t==='Y')return G.hAny({letter:BYC[v]});if(t==='F'){const L=BYC[v];return L&&!L.nc?G[pick(['formWhich','formMatch'])]({letter:L}):G.nonConn({});}if(t==='W')return G[pick(['wordRead','wordMeaning'])]({word:WORDS[+v]});if(t==='S')return G.sentMeaning({});if(t==='Q')return G.qv({});if(t==='G')return G[v==='sukun'?'sukun':v==='shadda'?'shadda':v==='tanwin'?'tanwin':'signName']({});return null;}
+  keyLabel(k){const t=k[0],v=k.slice(2);if(t==='L'){const L=BYC[v];return {label:L.n,sub:'Reconnaissance de la lettre',ar:L.c};}if(t==='Y'){const L=BYC[v];return {label:`Syllabes avec ${L.n}`,sub:'Voyelles',ar:L.c+'َ '+L.c+'ِ '+L.c+'ُ'};}if(t==='F'){const L=BYC[v];return {label:`Formes de ${L.n}`,sub:'Lettres attachées',ar:L.med};}if(t==='W'){const W=WORDS[+v];return {label:W.fr,sub:'Mot oublié',ar:W.ar};}if(t==='S'){const S=SENT[+v];return {label:S.fr,sub:'Phrase',ar:S.w[0]};}if(t==='Q'){const W=QV[+v];return {label:W.fr,sub:'Vocabulaire coranique',ar:W.ar};}const n={sukun:['Soukoun','بْ'],shadda:['Chadda','بّ'],tanwin:['Tanwin','بٌ'],signs:['Signes','ء']}[v]||['Signe',''];return {label:n[0],sub:'Signe mal compris',ar:n[1]};}
+  startReview(){const p=this.state.p;const keys=this.dueKeys(p).slice(0,10);if(keys.length){this.startQuiz({title:'Révision personnalisée',n:Math.max(keys.length,5),make:k=>this.qFromKey(keys[k%keys.length])});return;}
+    const seen=LETTERS.filter(l=>p.srs['L:'+l.c]);const pool=seen.length>=4?seen:LETTERS.slice(0,7);this.startQuiz({title:'Révision libre',n:8,gen:['l2n','n2l','listen'],pool});}
+  // ---------- writing ----------
+  bgRef=el=>{this.bgEl=el;if(el)requestAnimationFrame(()=>this.setupCanvas());};
+  drawRef=el=>{if(this.drawEl&&this.drawEl!==el)this.detach(this.drawEl);this.drawEl=el;if(el){this.attach(el);requestAnimationFrame(()=>this.setupCanvas());}};
+  attach(el){const pos=e=>{const r=el.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+    this.h={down:e=>{e.preventDefault();el.setPointerCapture(e.pointerId);this.cur={erase:this.state.write.tool==='eraser',pts:[pos(e)]};this.strokes.push(this.cur);this.paint();},
+      move:e=>{if(!this.cur)return;e.preventDefault();this.cur.pts.push(pos(e));this.paint();},
+      up:()=>{this.cur=null;}};
+    el.addEventListener('pointerdown',this.h.down);el.addEventListener('pointermove',this.h.move);el.addEventListener('pointerup',this.h.up);el.addEventListener('pointercancel',this.h.up);}
+  detach(el){if(!this.h)return;el.removeEventListener('pointerdown',this.h.down);el.removeEventListener('pointermove',this.h.move);el.removeEventListener('pointerup',this.h.up);el.removeEventListener('pointercancel',this.h.up);}
+  setupCanvas(){if(!this.bgEl||!this.drawEl)return;const r=this.drawEl.getBoundingClientRect();if(!r.width)return;this.cw=r.width;this.ch=r.height;const d=window.devicePixelRatio||1;this.dpr=d;[this.bgEl,this.drawEl].forEach(c=>{c.width=Math.round(r.width*d);c.height=Math.round(r.height*d);});this.drawBg();this.paint();
+    if(document.fonts&&!this.fontOk)document.fonts.load('200px "Noto Naskh Arabic"','بسم').then(()=>{this.fontOk=true;this.drawBg();});}
+  target(){const w=this.state.write;const L=LETTERS[w.idx];if(w.kind==='word'){const W=WORDS[w.word];return {txt:strip(W.ar),name:W.fr,desc:`${W.t} · mot complet`,say:W.ar,key:'W:'+W.i,big:false};}if(w.kind==='form')return {txt:L[w.form],name:`${L.n} · forme ${FORMN[w.form].toLowerCase()}`,desc:L.nc?"Lettre non attachante":"Lettre attachée",say:L.ar,key:'F:'+L.c,big:true};return {txt:L.c,name:L.n,desc:`Son « ${L.t} » · ${L.d}`,say:L.ar,key:'L:'+L.c,big:true};}
+  modelFont(ctx){const t=this.target();let size=t.big?200:130;ctx.font=`${size}px "Noto Naskh Arabic", serif`;let w=ctx.measureText(t.txt).width;if(w>this.cw*0.84){size=size*this.cw*0.84/w;ctx.font=`${size}px "Noto Naskh Arabic", serif`;w=ctx.measureText(t.txt).width;}return {t,w,size,y:this.ch*0.64};}
+  drawModel(ctx,color){const m=this.modelFont(ctx);ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.direction='rtl';ctx.fillText(m.t.txt,this.cw/2,m.y);return m;}
+  css(v){return getComputedStyle(this.drawEl).getPropertyValue(v).trim()||'#14231F';}
+  drawBg(anim){const c=this.bgEl;if(!c||!this.cw)return;const ctx=c.getContext('2d');ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.cw,this.ch);const W=this.cw,Hh=this.ch,line=this.css('--line'),em=this.css('--em'),ink=this.css('--ink');
+    ctx.strokeStyle=line;ctx.lineWidth=1;[0.2,0.86].forEach(f=>{ctx.beginPath();ctx.moveTo(16,Hh*f);ctx.lineTo(W-16,Hh*f);ctx.stroke();});
+    ctx.setLineDash([6,6]);ctx.strokeStyle=em;ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(16,Hh*0.64);ctx.lineTo(W-16,Hh*0.64);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+    ctx.strokeStyle=em;ctx.fillStyle=em;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W-20,22);ctx.lineTo(W-64,22);ctx.stroke();ctx.beginPath();ctx.moveTo(W-64,22);ctx.lineTo(W-56,17);ctx.lineTo(W-56,27);ctx.fill();ctx.font='600 11px Inter, sans-serif';ctx.textAlign='right';ctx.fillText('droite → gauche',W-72,26);
+    const w=this.state.write;if(w.model||w.reveal||anim!=null){ctx.globalAlpha=w.reveal&&!w.model?.28:.14;this.drawModel(ctx,ink);ctx.globalAlpha=1;}
+    if(anim!=null){const m=this.modelFont(ctx);const left=W/2-m.w/2-10,right=W/2+m.w/2+10;const x=right-(right-left)*anim;ctx.save();ctx.beginPath();ctx.rect(x,0,W-x,Hh);ctx.clip();ctx.globalAlpha=.85;this.drawModel(ctx,em);ctx.restore();ctx.globalAlpha=1;ctx.fillStyle=em;ctx.beginPath();ctx.arc(x,m.y,7,0,7);ctx.fill();}}
+  paintStrokes(ctx,ink){ctx.lineCap='round';ctx.lineJoin='round';this.strokes.forEach(s=>{ctx.globalCompositeOperation=s.erase?'destination-out':'source-over';ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=s.erase?30:12;const p=s.pts;if(p.length===1){ctx.beginPath();ctx.arc(p[0][0],p[0][1],ctx.lineWidth/2,0,7);ctx.fill();return;}ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;ctx.quadraticCurveTo(p[i][0],p[i][1],mx,my);}const l=p[p.length-1];ctx.lineTo(l[0],l[1]);ctx.stroke();});ctx.globalCompositeOperation='source-over';}
+  paint(){const c=this.drawEl;if(!c||!this.cw)return;const ctx=c.getContext('2d');ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.cw,this.ch);this.paintStrokes(ctx,this.css('--ink'));}
+  animate(){cancelAnimationFrame(this.raf);const t0=performance.now(),D=1800;const step=n=>{const k=Math.min(1,(n-t0)/D);this.drawBg(k);if(k<1)this.raf=requestAnimationFrame(step);else setTimeout(()=>this.drawBg(),600);};this.raf=requestAnimationFrame(step);}
+  analyze(){if(!this.strokes.filter(s=>!s.erase).length){this.flash("Trace d'abord la lettre dans le cadre.");return;}
+    const W=Math.round(this.cw),Hh=Math.round(this.ch);const mkc=()=>{const c=document.createElement('canvas');c.width=W;c.height=Hh;return c;};
+    const a=mkc(),ac=a.getContext('2d');this.drawModel(ac,'#000');const b=mkc(),bc=b.getContext('2d');this.paintStrokes(bc,'#000');
+    const ta=ac.getImageData(0,0,W,Hh).data,ua=bc.getImageData(0,0,W,Hh).data;const C=5,gw=Math.ceil(W/C),gh=Math.ceil(Hh/C);const T=new Uint8Array(gw*gh),U=new Uint8Array(gw*gh);
+    for(let y=0;y<Hh;y+=2)for(let x=0;x<W;x+=2){const i=(y*W+x)*4+3,g=Math.floor(y/C)*gw+Math.floor(x/C);if(ta[i]>110)T[g]=1;if(ua[i]>110)U[g]=1;}
+    const dil=(A,r)=>{const o=new Uint8Array(A.length);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++)if(A[y*gw+x])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const yy=y+dy,xx=x+dx;if(yy>=0&&yy<gh&&xx>=0&&xx<gw)o[yy*gw+xx]=1;}return o;};
+    const Td=dil(T,2),Ud=dil(U,2);let tc=0,uc=0,ht=0,hu=0;for(let i=0;i<T.length;i++){if(T[i]){tc++;if(Ud[i])ht++;}if(U[i]){uc++;if(Td[i])hu++;}}
+    const R=tc?ht/tc:0,P=uc?hu/uc:0;const score=Math.round(100*(R+P?2*R*P/(R+P):0));const w=this.state.write;
+    let tip=R<0.6?"Il manque des parties de la forme : vérifie la boucle, la queue et les points.":P<0.6?"Une partie du tracé sort du modèle : reste sur la ligne de base et garde la bonne taille.":"La forme et la position correspondent bien au modèle.";
+    if(w.kind==='word'){const pts=this.strokes.filter(s=>!s.erase).flatMap(s=>s.pts);const xs=pts.map(p=>p[0]);const mid=(Math.min(...xs)+Math.max(...xs))/2;const first=this.strokes.find(s=>!s.erase).pts[0][0];tip+=first>=mid?" Tu as bien commencé à droite.":" Attention : en arabe, on commence le mot à droite.";}
+    const col=score>=75?'var(--em)':score>=55?'var(--gold-ink)':'var(--bad)';const msg=score>=75?'Excellent tracé':score>=55?'Bon début':'Réessaie';
+    const t=this.target();let nb=[];
+    nb=this.upd(p=>{this.srs(p,t.key,score>=60);if(score>=60){const k=w.kind==='word'?'word':w.kind==='form'?'form':(w.model?'model':'free');p.ws[k]=(p.ws[k]||0)+1;}if(score>=75)p._writer=true;const wk=dkey(weekStart());p.weekWrites[wk]=(p.weekWrites[wk]||0)+1;p.xp+=score>=60?5:1;
+      LEVELS.forEach(lv=>lv.ls.forEach(ls=>{if(ls.need&&(p.ws[ls.need[0]]||0)>=ls.need[1])p.lessons[ls.id]=100;}));this.markActive(p);});
+    this.setState(s=>({write:{...s.write,res:{score,recall:Math.round(R*100),precision:Math.round(P*100),tip,col,msg},reveal:true}}),()=>this.drawBg());
+    if(nb.length)this.flash('Nouveau badge : '+nb.map(x=>x.t).join(', '));}
+  setWrite(patch){this.strokes=[];this.setState(s=>({write:{...s.write,...patch,res:null,reveal:false}}),()=>{this.drawBg();this.paint();});}
+  // ---------- reader ----------
+  readerData(){const r=this.state.reader;if(!r)return null;if(r.kind==='surah'){const S=SURAHS[r.key];return {S,verses:S.v.map((v,i)=>({ar:v[0],ph:v[1],fr:v[2],n:i+1,url:`https://everyayah.com/data/Alafasy_128kbps/${String(S.num).padStart(3,'0')}${String(i+1).padStart(3,'0')}.mp3`}))};}
+    return {S:null,verses:DOUAS.map((d,i)=>({ar:d.ar,ph:d.ph,fr:d.fr,n:d.t,tts:!d.ayah,url:d.ayah?`https://everyayah.com/data/Alafasy_128kbps/${String(d.ayah[0]).padStart(3,'0')}${String(d.ayah[1]).padStart(3,'0')}.mp3`:null}))};}
+  playVerse(i,all){const d=this.readerData();const v=d.verses[i];if(!v)return;this.setState({playing:i,playAll:!!all});
+    if(v.tts||!v.url){this.audio.pause();this.say(v.ar);setTimeout(()=>{if(this.state.playing===i)this.onAudioEnd();},Math.max(2500,v.ar.length*160));return;}
+    this.audio.src=v.url;this.audio.playbackRate=this.state.p.settings.speed||1;this.audio.play().catch(()=>{this.flash('Audio indisponible : connexion internet requise.');this.setState({playing:-1,playAll:false});});}
+  onAudioEnd(){const {playing,playAll,repeat}=this.state;if(playing<0)return;if(repeat)return this.playVerse(playing,playAll);if(playAll&&playing+1<this.readerData().verses.length)return this.playVerse(playing+1,true);this.setState({playing:-1,playAll:false});}
+  seg(opts,cur,fn){return opts.map(([v,label])=>({label,pick:()=>fn(v),bg:v===cur?'var(--em)':'transparent',col:v===cur?'#fff':'var(--ink2)'}));}
+  setS(k,v){this.upd(p=>{p.settings[k]=v;},true);}
+
+  renderVals(){
+    const s=this.state,p=s.p,set=p.settings;const scr=s.screen;
+    const mastered=this.masteredOf(p);const streak=this.streakOf(p);
+    const done=ALL_LESSONS.filter(({ls})=>this.lessonDone(p,ls.id)).length;const gpct=Math.round(100*done/ALL_LESSONS.length);
+    const tl=this.todayLesson(p);const curLv=(LEVELS.find(lv=>lv.ls.some(ls=>!this.lessonDone(p,ls.id)))||LEVELS[11]);
+    const todaySec=p.days[dkey()]||0;const todayMin=Math.floor(todaySec/60);const goal=set.goal||15;
+    const ws=weekStart();const wk=dkey(ws);const weekDays=Object.keys(p.days).filter(k=>new Date(k+'T00:00')>=ws&&p.days[k]>=60).length;
+    const wkXp=p.weekXp[wk]||0,wkW=p.weekWrites[wk]||0;
+    const weekly=[['Pratiquer 5 jours',weekDays,5],['Gagner 300 XP',wkXp,300],['Réaliser 10 tracés',wkW,10]].map(([t,v,max])=>({t,v:Math.min(v,max),max,w:Math.min(100,100*v/max)+'%'}));
+    const due=this.dueKeys(p);const h=new Date().getHours();
+    const nav={home:'var(--ink2)',learn:'var(--ink2)',write:'var(--ink2)',review:'var(--ink2)',profile:'var(--ink2)'};nav[s.tab]='var(--em)';
+    const tabs={goHome:()=>this.go('home','home'),goLearn:()=>this.go('learn','learn'),goWrite:()=>{this.go('write','write');},goReview:()=>this.go('review','review'),goProfile:()=>this.go('profile','profile')};
+    const levels=LEVELS.map(lv=>{const d=lv.ls.filter(ls=>this.lessonDone(p,ls.id)).length;const all=d===lv.ls.length;const cur=lv===curLv;return {n:lv.n,t:lv.t,ar:lv.ar,d:lv.d,w:Math.round(100*d/lv.ls.length)+'%',bd:cur?'var(--em)':'var(--line)',badgeBg:all?'var(--em)':'var(--em-soft)',badgeCol:all?'#fff':'var(--em)',open:()=>{this.setState({levelN:lv.n});this.go('level','learn');}};});
+    const lvl=LEVELS[s.levelN-1];
+    const lvlLessons=lvl.ls.map((ls,i)=>{const sc=p.lessons[ls.id];const ok=this.lessonDone(p,ls.id);let sub=ls.s;if(ls.need)sub+=` · ${Math.min(p.ws[ls.need[0]]||0,ls.need[1])}/${ls.need[1]}`;else if(sc!=null)sub+=` · meilleur score ${sc} %`;if(ls.test&&p.certs[lvl.n])sub+=' · certifié';return {t:ls.t,s:sub,mark:ok?'✓':String(i+1),dotBg:ok?'var(--em)':'var(--surface2)',dotCol:ok?'#fff':'var(--ink2)',open:()=>this.openLesson(lvl,ls)};});
+    const openLetter=i=>{this.setState({letterIdx:i});this.go('letter',s.tab);};
+    const letterGrid=LETTERS.map(l=>{const m=mastered.includes(l.c);return {c:l.c,n:l.n,open:()=>openLetter(l.i),bd:m?'2px solid var(--em)':'1px solid var(--line)',bg:m?'var(--em-soft)':'var(--surface)'};});
+    const Lr=LETTERS[s.letterIdx];const isM=mastered.includes(Lr.c);
+    const L={...Lr,num:Lr.i+1,forms:['iso','ini','med','fin'].map(k=>({g:Lr[k],l:FORMN[k]})),hasSim:groupOf(Lr.c).length>1,sim:groupOf(Lr.c).filter(x=>x!==Lr.c).map(x=>({c:x,n:BYC[x].n,d:BYC[x].d,open:()=>openLetter(BYC[x].i)})),mLabel:isM?'✓ Lettre maîtrisée':'Marquer comme maîtrisée',mBg:isM?'var(--em)':'transparent',mCol:isM?'#fff':'var(--em)'};
+    // quiz
+    let qz={};const z=s.quiz;
+    if(z&&z.qs[z.i]){const q=z.qs[z.i];const arOnly=q.kind==='mcq'&&q.choices.every(c=>c.ar);
+      const sub=[q.sub,(set.phon&&q.ph&&z.answered)?q.ph:null].filter(Boolean).join(' · ');
+      qz={title:z.title,count:`${z.i+1}/${z.qs.length}`,progW:(100*(z.i+(z.answered?1:0))/z.qs.length)+'%',instr:q.instr,hasAr:!!q.ar,ar:q.ar||'',arFs:q.fs||(q.big?'calc(110px * var(--ar))':'calc(56px * var(--ar))'),hasSub:!!sub,sub,hasAudio:!!q.say,play:()=>this.say(q.say),isMcq:q.kind==='mcq',isOrder:q.kind==='order',cols:arOnly?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)',
+        choices:(q.choices||[]).map((c,i)=>{let bg='var(--surface)',bd='var(--line)',op=1;if(z.answered){if(c.ok){bg='var(--ok-soft)';bd='var(--em)';}else if(i===z.sel){bg='var(--bad-soft)';bd='var(--bad)';}else op=.55;}return {ar:c.ar||'',fr:c.fr||'',hasAr:!!c.ar,hasFr:!!c.fr,fs:(c.ar||'').length>3?'calc(28px * var(--ar))':'calc(40px * var(--ar))',bg,bd,op,pick:()=>this.answer(i)};}),
+        built:q.kind==='order'?z.built.map(k=>q.tiles[k].ch).join(''):'',tiles:(q.tiles||[]).map((t,k)=>({ch:t.ch,op:z.built.includes(k)?.25:1,pick:()=>{if(z.answered||z.built.includes(k))return;this.setState({quiz:{...z,built:[...z.built,k]}});}})),
+        undo:()=>{if(!z.answered)this.setState({quiz:{...z,built:z.built.slice(0,-1)}});},check:()=>this.checkOrder(),checkOp:z.built.length?1:.5,
+        answered:z.answered,fbTitle:z.ok?pick(['Bravo !','Excellent !','Correct !','Très bien !']):'Pas tout à fait',fbBg:z.ok?'var(--ok-soft)':'var(--bad-soft)',fbBd:z.ok?'var(--em)':'var(--bad)',fbCol:z.ok?'var(--em)':'var(--bad)',explain:q.explain,next:()=>this.nextQ()};}
+    const r=s.res||{};const res={...r,ar:(r.pct||0)>=80?'مُمْتَاز':(r.pct||0)>=50?'أَحْسَنْتَ':'وَاصِلْ',hasCert:!!r.cert,badges:r.badges||[],retry:()=>{const c=s.quiz;this.startQuiz({...c});},done:()=>{const z2=s.quiz;if(z2&&z2.levelN){this.setState({levelN:z2.levelN});this.go('level','learn');}else this.go(s.tab==='review'?'review':'home',s.tab);}};
+    // write
+    const w=s.write;const tg=this.target();
+    const wr={kindSeg:this.seg([['letter','Lettre'],['form','Attachée'],['word','Mot']],w.kind,v=>this.setWrite({kind:v})),isForm:w.kind==='form',formSeg:this.seg([['ini','Début'],['med','Milieu'],['fin','Fin']],w.form,v=>this.setWrite({form:v})),
+      strip:w.kind==='word'?WORDS.map((W,i)=>({g:strip(W.ar),pick:()=>this.setWrite({word:i}),bd:i===w.word?'var(--em)':'var(--line)',bg:i===w.word?'var(--em-soft)':'var(--surface)'})):LETTERS.map((l,i)=>({g:w.kind==='form'?l[w.form]:l.c,pick:()=>this.setWrite({idx:i}),bd:i===w.idx?'var(--em)':'var(--line)',bg:i===w.idx?'var(--em-soft)':'var(--surface)'})),
+      name:tg.name,desc:tg.desc,modeSeg:this.seg([[true,'Avec modèle'],[false,'Sans modèle']],w.model,v=>this.setWrite({model:v})),
+      pen:()=>this.setState({write:{...w,tool:'pen'}}),eraser:()=>this.setState({write:{...w,tool:'eraser'}}),penBg:w.tool==='pen'?'var(--em)':'var(--surface)',penCol:w.tool==='pen'?'#fff':'var(--ink)',erBg:w.tool==='eraser'?'var(--em)':'var(--surface)',erCol:w.tool==='eraser'?'#fff':'var(--ink)',
+      undo:()=>{this.strokes.pop();this.paint();},clear:()=>{this.strokes=[];this.paint();this.setState({write:{...w,res:null,reveal:false}},()=>this.drawBg());},animate:()=>{this.animate();this.say(tg.say);},check:()=>this.analyze(),hasRes:!!w.res,res:w.res||{}};
+    // review
+    const hard=LETTERS.map(l=>({l,e:(p.srs['L:'+l.c]||{}).e||0})).filter(x=>x.e>0).sort((a,b)=>b.e-a.e).slice(0,8);
+    const rv={headline:due.length?`${due.length} élément${due.length>1?'s':''} à revoir`:'Tout est à jour',sub:due.length?'Session personnalisée à partir de tes erreurs':'Lance une révision libre des lettres déjà vues',btn:due.length?'Commencer la révision':'Révision libre',start:()=>this.startReview(),
+      hasHard:hard.length>0,hard:hard.map(x=>({c:x.l.c,e:x.e,open:()=>openLetter(x.l.i)})),items:due.slice(0,12).map(k=>this.keyLabel(k)),empty:due.length===0};
+    // profile
+    let ri=0;RANKS.forEach((rk,i)=>{if(p.xp>=rk[2])ri=i;});const nx=RANKS[ri+1];
+    const rank={name:RANKS[ri][0],ar:RANKS[ri][1],w:nx?Math.round(100*(p.xp-RANKS[ri][2])/(nx[2]-RANKS[ri][2]))+'%':'100%',next:nx?`${nx[2]-p.xp} XP avant « ${nx[0]} »`:'Rang maximal'};
+    const badges=BADGES.map(([id,t,d])=>{const g=!!p.badges[id];return {t,d,op:g?1:.45,bg:g?'rgba(252,195,92,.25)':'var(--line)',col:g?'var(--gold-ink)':'var(--ink2)'};});
+    const fmt=k=>new Date(k+'T00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+    const certs=Object.keys(p.certs).map(n=>({n,t:LEVELS[n-1].t,date:fmt(p.certs[n]),open:()=>this.setState({certView:{n,t:LEVELS[n-1].t,date:fmt(p.certs[n])}})}));
+    const st={goal:this.seg([[5,'5'],[10,'10'],[15,'15'],[20,'20'],[30,'30 min']],goal,v=>this.setS('goal',v)),reminder:set.reminder,setReminder:e=>this.setS('reminder',e.target.value),
+      size:this.seg([['s','Petit'],['m','Normal'],['l','Grand'],['xl','Très grand']],set.size,v=>this.setS('size',v)),togglePh:()=>this.setS('phon',!set.phon),toggleTr:()=>this.setS('trans',!set.trans),
+      phBg:set.phon?'var(--em)':'var(--line)',phJ:set.phon?'flex-end':'flex-start',trBg:set.trans?'var(--em)':'var(--line)',trJ:set.trans?'flex-end':'flex-start',
+      speed:this.seg([[0.75,'Ralentie'],[1,'Normale']],set.speed,v=>this.setS('speed',v)),theme:this.seg([['light','Clair'],['dark','Sombre']],set.theme,v=>this.setS('theme',v))};
+    // reader
+    let rd={verses:[]};const rdd=this.readerData();
+    if(rdd){const rr=s.reader;const S=rdd.S;const doneR=(p.lessons[rr.id]||0)>=60;const on=(b)=>b?['var(--em)','#fff']:['var(--surface)','var(--ink2)'];
+      rd={kicker:S?`Sourate ${S.num}`:'Niveau 11',ar:S?S.ar:'الأَدْعِيَة',title:S?S.t:'Douas du quotidien',sub:S?`${S.fr} · ${S.v.length} versets`:'Texte arabe, audio et traduction',isSurah:!!S,hasBasmala:!!(S&&S.bas),font:S?"'Amiri Quran','Noto Naskh Arabic',serif":"'Noto Naskh Arabic',serif",
+        verses:rdd.verses.map((v,i)=>({...v,bd:s.playing===i?'var(--em)':'var(--line)',playLabel:s.playing===i?'En lecture…':(v.tts?'Écouter (synthèse)':'Écouter'),play:()=>this.playVerse(i,false)})),
+        phBg:on(set.phon)[0],phCol:on(set.phon)[1],trBg:on(set.trans)[0],trCol:on(set.trans)[1],rpBg:on(s.repeat)[0],rpCol:on(s.repeat)[1],toggleRepeat:()=>this.setState({repeat:!s.repeat}),
+        allLabel:s.playAll?'Arrêter':(S?'Écouter la sourate':'Tout écouter'),playAll:()=>{if(s.playAll||s.playing>=0){this.audio.pause();window.speechSynthesis&&speechSynthesis.cancel();this.setState({playing:-1,playAll:false});}else this.playVerse(0,true);},
+        mark:()=>{const nb=this.upd(pp=>{pp.lessons[rr.id]=100;pp.xp+=doneR?0:30;this.markActive(pp);});this.flash(nb.length?'Nouveau badge : '+nb.map(x=>x.t).join(', '):(doneR?'Déjà marqué comme lu.':'+30 XP · Lecture enregistrée'));},
+        mBg:doneR?'var(--em)':'transparent',mCol:doneR?'#fff':'var(--em)',mLabel:doneR?(S?'✓ Sourate lue':'✓ Douas lues'):(S?'Marquer la sourate comme lue':'Marquer comme lues'),
+        source:S?'Texte : lecture Hafs (Tanzil). Traduction : Muhammad Hamidullah. Audio : Mishary Rashid Alafasy, via EveryAyah.com.':"Les douas courtes utilisent la voix de synthèse de l'appareil, à titre d'aide uniquement. L'invocation 2:201 est récitée par Mishary Rashid Alafasy (EveryAyah.com), traduction Hamidullah.",
+        back:()=>{this.setState({levelN:rr.kind==='surah'?12:11});this.go('level','learn');}};}
+    return {
+      theme:set.theme,arSize:set.size,showPh:!!set.phon,showTr:!!set.trans,
+      isHome:scr==='home',isLearn:scr==='learn',isLevel:scr==='level',isLetters:scr==='letters',isLetter:scr==='letter',isQuiz:scr==='quiz',isResult:scr==='result',isWrite:scr==='write',isReview:scr==='review',isProfile:scr==='profile',isReader:scr==='reader',
+      showNav:scr!=='quiz'&&scr!=='result',nav,...tabs,
+      greetFr:h<18?'Bonjour':'Bonsoir',dateFr:new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),streak,streakUnit:streak>1?'jours':'jour',
+      heroGlyph:LETTERS[Math.min(mastered.length,27)].c,today:{levelN:tl.lv.n,levelTitle:tl.lv.t,title:tl.ls.t,sub:tl.ls.s},continueLesson:()=>this.openLesson(tl.lv,tl.ls),
+      globalPct:gpct,globalW:gpct+'%',curLevel:{n:curLv.n,t:curLv.t},masteredCount:mastered.length,todayMin,goalMin:goal,todayW:Math.min(100,100*todayMin/goal)+'%',errorsCount:due.length,weekly,xp:p.xp,
+      goLetters:()=>{this.go('letters',s.tab==='home'?'home':'learn');},backFromLetters:()=>{s.tab==='home'?this.go('home','home'):(this.setState({levelN:1}),this.go('level','learn'));},
+      levels,lvl,lvlLessons,letterGrid,L,
+      playLetter:()=>this.say(Lr.ar),playWord:()=>this.say(Lr.w),prevLetter:()=>openLetter((Lr.i+27)%28),nextLetter:()=>openLetter((Lr.i+1)%28),
+      writeLetter:()=>{this.setWrite({kind:'letter',idx:Lr.i});this.go('write','write');},
+      practiceLetter:()=>this.startQuiz({title:`Mémoriser ${Lr.n}`,n:6,gen:['l2n','n2l','listen','similar'],letter:Lr}),
+      toggleMastered:()=>{const nb=this.upd(pp=>{pp.mastered[Lr.c]=!isM;if(!isM)this.markActive(pp);});if(nb.length)this.flash('Nouveau badge : '+nb.map(x=>x.t).join(', '));},
+      qz,quitQuiz:()=>{const z2=s.quiz;if(z2&&z2.levelN){this.setState({levelN:z2.levelN});this.go('level','learn');}else this.go(s.tab==='review'?'review':'home',s.tab);},res,
+      bgRef:this.bgRef,drawRef:this.drawRef,wr,rv,rank,badges,certs,noCerts:certs.length===0,st,rd,tajwid:TAJWID,
+      splash:s.splash,hideSplash:()=>this.setState({splash:false}),hasToast:!!s.toast,toast:s.toast,confirmReset:s.confirmReset,askReset:()=>this.setState({confirmReset:true}),cancelReset:()=>this.setState({confirmReset:false}),
+      doReset:()=>{const f=freshP(p.settings);try{localStorage.setItem(STORE,JSON.stringify(f));}catch(e){}this.setState({p:f,confirmReset:false});this.flash('Progression réinitialisée.');},
+      hasCertView:!!s.certView,certView:s.certView||{},closeCert:()=>this.setState({certView:null})
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* Charte Iqra — jetons de couleur (clair / sombre) et taille des caractères arabes */
+:root,[data-theme="light"]{--bg:#FAF7F0;--surface:#FFFFFF;--surface2:#F2EDE1;--ink:#14231F;--ink2:#5A6964;--line:#E8E1D2;--em:#035247;--em-soft:rgba(3,82,71,.10);--gold:#FCC35C;--gold-ink:#875A0C;--hero:#03453C;--paper:#FFFDF8;--bad:#A9472F;--bad-soft:rgba(169,71,47,.10);--ok-soft:rgba(3,82,71,.12);--ar:1}
+[data-theme="dark"]{--bg:#03211D;--surface:#06312A;--surface2:#0A3C34;--ink:#F4F1E8;--ink2:#A6BCB5;--line:#124A40;--em:#2FA38C;--em-soft:rgba(47,163,140,.16);--gold:#FCC35C;--gold-ink:#FCC35C;--hero:#035247;--paper:#04271F;--bad:#E3896C;--bad-soft:rgba(227,137,108,.14);--ok-soft:rgba(47,163,140,.16)}
+[data-size="s"]{--ar:.85}[data-size="m"]{--ar:1}[data-size="l"]{--ar:1.2}[data-size="xl"]{--ar:1.4}
+html,body{margin:0;padding:0;background:#FAF7F0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+a{color:#035247}a:hover{color:#03453C}
+#root{min-height:100vh}
